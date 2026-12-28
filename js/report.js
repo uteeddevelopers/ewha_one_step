@@ -17,7 +17,7 @@ export async function downloadPDF(r, teacher) {
     c.width = 1240; c.height = 1754
     const start = () => {
       ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 1240, 1754)
-      ctx.fillStyle = '#007569'; ctx.textAlign = 'left'; ctx.font = BOLD; ctx.fillText(head, 80, 95)
+      ctx.fillStyle = '#000'; ctx.textAlign = 'left'; ctx.font = BOLD; ctx.fillText(head, 80, 95)
       ctx.font = `400 24px ${FAMILY}`; ctx.textAlign = 'right'; ctx.fillText(stamp(Date.now()), 1160, 95)
       ctx.textAlign = 'left'; ctx.fillRect(80, 124, 1080, 3); y = 180
     }
@@ -28,7 +28,7 @@ export async function downloadPDF(r, teacher) {
       if (bold && y > 1590) { page(); start() }
       const line = v => {
         if (y > 1650) { page(); start() }
-        ctx.fillStyle = bold ? '#007569' : '#192f39'; ctx.font = bold ? BOLD : NORMAL
+        ctx.fillStyle = bold ? '#000' : '#000'; ctx.font = bold ? BOLD : NORMAL
         ctx.fillText(v, 80, y); y += 41
       }
       ctx.font = bold ? BOLD : NORMAL

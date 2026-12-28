@@ -50,22 +50,24 @@ const reviewBar = () => app.view ? `<div class="strip-note"><span>끝낸 활동�
 
 function layout(p, trail, body) {
   const d = D(), s = steps(d.l), heat = isHeat()
-  return `${banner()}<div class="row head"><div><span class="teal">중학교 1학년 · ${heat ? '과학 · 열' : '오늘의 복습'}</span><h1 class="topic">${esc(d.l.title)}</h1></div><span class="tag">${p.i + 1} / 4 단계</span></div>${path(p)}
-<div class="grid"><section id="lab" class="panel">${reviewBar()}<div class="trail">${trail}</div>${body}<div id="hint">${app.hint ? hintBox() : ''}</div></section>
+  return `${banner()}<div class="lesson-head"><h1 class="topic">${esc(d.l.title)}</h1><p>중학교 1학년 ${heat ? '과학, 열' : '오늘의 복습'}</p><span class="sr">${p.i + 1} / 4 단계</span></div>${path(p)}
+<div class="grid"><section id="lab">${reviewBar()}<div class="trail">${trail}</div>${body}<div id="hint">${app.hint ? hintBox() : ''}</div></section>
 <div class="side"><aside class="helper" aria-label="도움"><div class="buddy">${buddy}<div><b>${heat ? '함께 탐구해요' : '천천히 해도 돼요'}</b><small>${tip(p)}</small></div></div>
-<div class="helps">${btn('hint', `<span class="icon i1">${icon(4)}</span><span class="long">${hintLabel()}</span><span class="short">${app.hint ? hintLabel().replace('가 필요해요', '') : '힌트'}</span>`, { cls: 'help' })}${btn('pause', '<span class="icon i2" aria-hidden="true">Ⅱ</span><span class="long">잠시 쉬고 싶어요</span><span class="short">쉬기</span>', { cls: 'help' })}${btn('read', `<span class="icon">${icon(6)}</span>읽어 주세요`, { cls: 'help', more: 'aria-pressed="false"' })}</div><small id="audioStatus" role="status"></small></aside>
+<div class="helps">${btn('hint', `<span class="icon">${icon(4)}</span><span class="long">${hintLabel()}</span><span class="short">${app.hint ? hintLabel().replace('가 필요해요', '') : '힌트'}</span>`, { cls: 'help' })}${btn('pause', '<span class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></span><span class="long">잠시 쉬고 싶어요</span><span class="short">쉬기</span>', { cls: 'help' })}${btn('read', `<span class="icon">${icon(6)}</span>읽어 주세요`, { cls: 'help', more: 'aria-pressed="false"' })}</div><small id="audioStatus" role="status"></small></aside>
 <div class="goal"><b>${heat ? '오늘의 목표' : '오늘의 낱말'}</b><p>${heat ? '온도가 달라지면 물질의 길이가 어떻게 변하는지 알아봐요.' : d.l.pairs.map(x => esc(x[0])).join(' · ')}</p>${s[p.i + 1] ? `<small>다음 단계 · ${s[p.i + 1]}</small>` : ''}</div></div></div>`
 }
 const tip = p => p.i === 3 ? '이제 마지막이에요.' : !isHeat() ? '모르면 힌트를 눌러요.' : p.i === 0 ? '노란 원 안을 살펴봐요.' : p.i === 1 ? '한 가지 이상 골라 봐요.' : '구리와 철을 비교해요.'
 const primary = (label, act, a = '') => btn(act, label, { a, cls: 'primary wide', more: 'data-next' })
+// 시험지처럼 번호를 붙인 보기. 채점 표시는 번호 자리에 나온다.
+const option = (act, a, n, label, { right, wrong, picked, off, more = '', say = label }) => btn(act, `<span class="no" aria-hidden="true">${wrong ? '✕' : right ? '✓' : n + 1}</span><span>${label}${wrong ? '<span class="sr"> 맞지 않아요</span>' : right ? '<span class="sr"> 정답</span>' : ''}</span>`, { a, off, cls: wrong ? 'miss' : right ? 'hit' : picked ? 'picked' : '', more: `data-say="${say}" ${more}` })
 const title = t => `<h2 id="heading" tabindex="-1" data-say>${t}</h2>`
-const wrongNote = t => `<div class="bad" role="status"><p data-say><b>✕ 다시 골라 봐요.</b> ${t}</p>${app.hint ? '' : btn('hint', '힌트 보기', { cls: 'small' })}</div>`
+const wrongNote = t => `<div class="bad" role="status"><p data-say><b>다시 골라 봐요.</b> ${t}</p>${app.hint ? '' : btn('hint', '힌트 보기', { cls: 'small' })}</div>`
 const rightNote = t => `<div class="note" data-say>${t}</div>`
 
 /* ---------- 낱말 복습 ---------- */
 function wordPage(p) {
   const d = D(), w = pairs(), n = w.length, { i, j } = p, rev = !!app.view
-  const en = d.l.en && i < 3 ? btn('english', app.english ? '한글로 보기' : '영어로 보기', { cls: 'small en', more: `aria-pressed="${app.english}"` }) : ''
+  const en = d.l.en && i < 3 ? btn('english', app.english ? '한글로 보기' : '영어로 보기', { cls: 'plain', more: `aria-pressed="${app.english}"` }) : ''
   const trail = t => `<span>${t}</span>${en}`
   if (i === 0) return layout(p, trail(`개념 카드 ${j + 1} / ${n}`), `${title('낱말과 뜻을 함께 읽어 봐요.')}${d.l.en && wordArt[j] ? wordArt[j]() : ''}
 <div class="deck">${w.map((a, k) => `<div class="card" ${k === j ? '' : 'aria-hidden="true"'} ${lang()} data-say><strong>${esc(a[0])}</strong>${esc(a[1])}</div>`).join('')}</div>
@@ -76,9 +78,9 @@ function wordPage(p) {
     const slot = `<span class="slot ${solved ? 'full' : ''}">${solved ? esc(a[0]) : '<span class="sr">빈칸</span>'}</span>`
     const parts = a[1].split(a[0]).map(esc), clue = parts.length > 1 ? parts.join(slot) : slot + ' ' + parts[0]
     return layout(p, trail(`빈칸 채우기 ${j + 1} / ${n}`), `${title('빈칸에 들어갈 낱말을 골라요.')}<div class="card" ${lang()} data-say>${clue}</div>
-<div class="actions opts">${w.map((_, k) => (k + 1) % n).map(k => btn('answer', (d.wrong === k ? '✕ ' : solved && j === k ? '✓ ' : '') + esc(w[k][0]), { a: k, off: solved, cls: d.wrong === k ? 'wrong' : solved && j === k ? 'selected' : '', more: `data-say ${lang()}` })).join('')}</div>
+<div class="opts">${w.map((_, k) => (k + 1) % n).map((k, at) => option('answer', k, at, esc(w[k][0]), { off: solved, wrong: d.wrong === k, right: solved && j === k, more: lang() })).join('')}</div>
 ${rev ? `<div class="row pair">${btn('card', '이전 문제', { a: -1, off: !j })}${j + 1 < n ? btn('card', '다음 문제', { a: 1, cls: 'primary' }) : btn('back', '돌아가기', { cls: 'primary' })}</div>`
-    : d.correct ? rightNote(`✓ 맞았어요! ${esc(a[0])}`) + primary(j + 1 === n ? '짝 맞추러 가기' : '다음 문제', 'advance')
+    : d.correct ? rightNote(`<b>맞았어요!</b> ${esc(a[0])}`) + primary(j + 1 === n ? '짝 맞추러 가기' : '다음 문제', 'advance')
     : d.wrong != null ? wrongNote(`‘${esc(w[d.wrong][0])}’의 뜻은 “${esc(w[d.wrong][1])}” 문제와 비교해 봐요.`) : ''}`)
   }
   if (i === 2) {
@@ -87,7 +89,7 @@ ${rev ? `<div class="row pair">${btn('card', '이전 문제', { a: -1, off: !j }
     return layout(p, trail(`짝 맞추기 ${rev ? n : d.matches.length} / ${n}`), `${title('낱말과 뜻을 연결해요.')}<p class="live" data-say>${ask}</p>
 <div class="pairs">${[0, 1].map(b => '<div>' + w.map((_, k) => (k + b) % n).map(k => {
       const ok = rev || d.matches.includes(k), hit = s?.b === b && s.k === k, no = d.wrong?.b === b && d.wrong.k === k
-      return btn('match', (ok ? `<span class="num">${k + 1}</span>` : no ? '✕ ' : '') + `<span>${esc(b ? w[k][1].replaceAll(w[k][0], '___') : w[k][0])}</span>`, { a: b + ',' + k, off: ok, cls: ok ? 'linked' : no ? 'wrong' : hit ? 'selected' : '', more: `data-say ${lang()} aria-pressed="${hit}"` })
+      return btn('match', (ok ? `<span class="num">${k + 1}</span>` : no ? '<span class="num">✕</span>' : '') + `<span>${esc(b ? w[k][1].replaceAll(w[k][0], '___') : w[k][0])}</span>`, { a: b + ',' + k, off: ok, cls: ok ? 'linked' : no ? 'miss' : hit ? 'picked' : '', more: `data-say ${lang()} aria-pressed="${hit}"` })
     }).join('') + '</div>').join('')}</div>
 ${rev ? primary('돌아가기', 'back') : all ? primary('내 생각 쓰러 가기', 'advance') : d.wrong ? wrongNote('뜻을 천천히 읽고 다시 골라요.') : ''}`)
   }
@@ -99,13 +101,13 @@ const fig = svg => `<div id="fig">${svg}</div>`
 const quizArt = (n, h) => n === 0 ? rail(h) : n === 1 ? strip(60) : picture(3, h)
 function quiz(n) {
   const d = D(), q = heatQuizzes[n], rev = !!app.view, solved = rev || d.correct
-  return `${title(q.q)}${fig(quizArt(n, solved ? 1 : 0))}<div class="actions opts">${q.opts.map((o, k) => btn('heatAnswer', (d.wrong === k ? '✕ ' : solved && q.right === k ? '✓ ' : '') + o, { a: n + ',' + k, off: solved, cls: d.wrong === k ? 'wrong' : solved && q.right === k ? 'selected' : '', more: 'data-say' })).join('')}</div>
-${solved ? rightNote('✓ ' + (rev ? '' : '맞았어요! ') + q.info) + (rev ? primary('돌아가기', 'back') : primary(['생활 속 사례 찾기', '다리미 문제 풀기', '내 생각 쓰러 가기'][n], 'heatNext', ['1,0', '2,4', '3,0'][n])) : d.wrong != null ? wrongNote(q.why[d.wrong]) : ''}`
+  return `${title(q.q)}${fig(quizArt(n, solved ? 1 : 0))}<div class="opts">${q.opts.map((o, k) => option('heatAnswer', n + ',' + k, k, o, { off: solved, wrong: d.wrong === k, right: solved && q.right === k })).join('')}</div>
+${solved ? rightNote((rev ? '' : '<b>맞았어요!</b> ') + q.info) + (rev ? primary('돌아가기', 'back') : primary(['생활 속 사례 찾기', '다리미 문제 풀기', '내 생각 쓰러 가기'][n], 'heatNext', ['1,0', '2,4', '3,0'][n])) : d.wrong != null ? wrongNote(q.why[d.wrong]) : ''}`
 }
 function casesPage() {
   const d = D(), k = d.case || 0, a = cases[k], seen = d.seen || []
-  return `${title('어떤 물건을 살펴볼까요?')}<div class="optbar">${cases.map((c, i) => btn('explore', (seen.includes(i) ? '✓ ' : '') + c[0], { a: i, cls: k === i ? 'selected' : '', more: `aria-pressed="${k === i}"` })).join('')}</div>${fig(picture(k, d.hot ? 1 : 0))}
-<div class="controls">${btn('warm', '처음 모습', { a: 0, cls: d.hot ? '' : 'selected', more: `aria-pressed="${!d.hot}"` })}${btn('warm', '온도를 높여요', { a: 1, cls: d.hot ? 'selected' : '', more: `aria-pressed="${!!d.hot}"` })}</div>
+  return `${title('어떤 물건을 살펴볼까요?')}<div class="optbar">${cases.map((c, i) => btn('explore', (seen.includes(i) ? '✓ ' : '') + c[0], { a: i, cls: k === i ? 'on' : '', more: `aria-pressed="${k === i}"` })).join('')}</div>${fig(picture(k, d.hot ? 1 : 0))}
+<div class="controls">${btn('warm', '처음 모습', { a: 0, cls: d.hot ? '' : 'on', more: `aria-pressed="${!d.hot}"` })}${btn('warm', '온도를 높여요', { a: 1, cls: d.hot ? 'on' : '', more: `aria-pressed="${!!d.hot}"` })}</div>
 <p class="result" data-say>${a[d.hot ? 2 : 1]}</p>${app.view ? primary('돌아가기', 'back') : seen.length ? `<p class="muted">살펴본 물건 ${seen.length} / 4 · 다른 물건도 골라 볼 수 있어요.</p>` + primary('바이메탈 실험하기', 'heatNext', '2,0') : '<p class="live" data-say>‘온도를 높여요’를 눌러 달라진 점을 찾아봐요.</p>'}`
 }
 function experiment(j) {
@@ -120,7 +122,7 @@ function experiment(j) {
   return `${title(`20℃에서 ${name}로 ${hot ? '데우면' : '식히면'} 어디로 휠까요?`)}<p data-say>구리와 철을 붙인 판을 바이메탈이라고 해요. 위는 구리, 아래는 철이에요. 구리는 철보다 길이가 더 많이 변해요.</p>
 ${fig(strip(run ? goal : 20))}<p class="railnote">변화를 잘 볼 수 있게 휘어짐을 크게 나타낸 모형이에요.</p>
 ${run ? `${dirs[pick] ? `<p>내 예상 · <b>${dirs[pick][0]}</b></p>` : ''}<div class="note" data-say><b>${dirs[pick] ? (pick === right ? '예상과 같아요!' : '예상과 다르게 움직였어요.') : ''} ${name}에서 ${direction(goal)}</b><br>${hot ? '구리가 철보다 더 많이 늘어나서 바깥쪽이 돼요.' : '구리가 철보다 더 많이 줄어들어서 안쪽이 돼요.'}</div>${btn('replay', '움직임 다시 보기', { a: goal, cls: 'wide again' })}${rev ? primary('돌아가기', 'back') : primary(hot ? '식힐 때 예상하기' : '내가 온도 조절하기', 'heatNext', '2,' + (j + 1))}`
-    : `<div class="actions opts">${dirs.map((o, k) => btn('predict', `<span class="arrow" aria-hidden="true">${o[2]}</span><span>${o[0]}<small>${o[1]}</small></span>`, { a: k, cls: d.pick === k ? 'selected' : '', more: `data-say="${o[0]}, ${o[1]}" aria-pressed="${d.pick === k}"` })).join('')}</div>${d.pick == null ? '<p class="live" data-say>먼저 내 생각을 골라요. 틀려도 괜찮아요.</p>' : primary(`${name}로 ${hot ? '데워서' : '식혀서'} 확인하기`, 'runTest')}`}`
+    : `<div class="opts">${dirs.map((o, k) => option('predict', k, k, `${o[0]} <small>${o[1]}</small>`, { picked: d.pick === k, say: o[0] + ', ' + o[1], more: `aria-pressed="${d.pick === k}"` })).join('')}</div>${d.pick == null ? '<p class="live" data-say>먼저 내 생각을 골라요. 틀려도 괜찮아요.</p>' : primary(`${name}로 ${hot ? '데워서' : '식혀서'} 확인하기`, 'runTest')}`}`
 }
 const deg = t => String(t).replace('-', '−') + '℃'
 function subs(p) {
@@ -164,14 +166,14 @@ function hints() {
 }
 const level = () => Math.min(D().hints, hints().length)
 const hintLabel = () => app.hint && level() < hints().length ? '힌트 하나 더' : '힌트가 필요해요'
-const hintBox = () => `<div class="note warn" data-say>💡 ${esc(hints()[Math.max(0, level() - 1)])}</div>`
+const hintBox = () => `<div class="note warn" data-say><b>힌트</b> ${esc(hints()[Math.max(0, level() - 1)])}</div>`
 
 /* ---------- 쉬기 · 이어 하기 · 마무리 ---------- */
 export const clock = ms => `쉰 시간 ${Math.floor(ms / 60000)}분 ${Math.floor(ms / 1000) % 60}초`
-const restPage = () => `<section class="panel rest">${buddy}<h1 id="heading" tabindex="-1">잠시 쉬는 중이에요</h1><p>${steps(D().l)[D().i]}에서 멈췄어요. 준비되면 이어서 해요.</p><p id="clock" class="muted">${clock(Date.now() - D().pause)}</p>${btn('resume', '다시 시작하기', { cls: 'primary' })}</section>`
+const restPage = () => `<section class="rest">${buddy}<h1 id="heading" tabindex="-1">잠시 쉬는 중이에요</h1><p>${steps(D().l)[D().i]}에서 멈췄어요. 준비되면 이어서 해요.</p><p id="clock" class="muted">${clock(Date.now() - D().pause)}</p>${btn('resume', '다시 시작하기', { cls: 'primary' })}</section>`
 function askPage() {
   const d = D()
-  return `<section class="panel rest">${buddy}<h1 id="heading" tabindex="-1">${d.finished ? '지난 활동이 끝나 있어요' : '하던 활동이 있어요'}</h1><p><b>${esc(d.l.title)}</b><br>${d.finished ? '4단계를 모두 마쳤어요.' : steps(d.l)[d.i] + '까지 했어요.'}</p><div class="actions stack">${d.finished ? btn('freshStart', '새로 시작하기', { cls: 'primary' }) + btn('keepGoing', '지난 활동 보기') : btn('keepGoing', '이어서 하기', { cls: 'primary' }) + btn('freshStart', '새로 시작하기')}</div><small>다른 친구가 하던 활동이면 ‘새로 시작하기’를 눌러요. 하던 기록은 선생님 화면에 남아요.</small></section>`
+  return `<section class="rest">${buddy}<h1 id="heading" tabindex="-1">${d.finished ? '지난 활동이 끝나 있어요' : '하던 활동이 있어요'}</h1><p><b>${esc(d.l.title)}</b><br>${d.finished ? '4단계를 모두 마쳤어요.' : steps(d.l)[d.i] + '까지 했어요.'}</p><div class="actions stack">${d.finished ? btn('freshStart', '새로 시작하기', { cls: 'primary' }) + btn('keepGoing', '지난 활동 보기') : btn('keepGoing', '이어서 하기', { cls: 'primary' }) + btn('freshStart', '새로 시작하기')}</div><small>다른 친구가 하던 활동이면 ‘새로 시작하기’를 눌러요. 하던 기록은 선생님 화면에 남아요.</small></section>`
 }
 function finishPage() {
   const d = D(), r = summarize(d), names = steps(d.l), qs = questions(d.l)
@@ -179,10 +181,9 @@ function finishPage() {
     : isHeat() && i === 1 ? `<ul>${r.seen.map(k => `<li><b>${cases[k][0]}</b> ${cases[k][2]}</li>`).join('')}</ul>`
     : !isHeat() && i === 0 ? `<ul>${d.l.pairs.map(p => `<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')}</ul>`
     : `<ul>${qs.filter(q => q.step === i).map(q => `<li><b>${esc(q.label)}</b> ${esc(resultText(q, r.q[q.key], true))}</li>`).join('')}</ul>`
-  return `${banner()}<div class="row head"><div><span class="teal">${esc(d.l.title)}</span><h1 id="heading" tabindex="-1">오늘 활동을 모두 마쳤어요!</h1></div></div>
-<section class="panel done"><div class="buddy">${buddy}<div><b>수고했어요</b><small>${app.preview ? '미리 해 보기라서 기록은 남지 않아요.' : '선생님께 화면을 보여 주면 기록이 전달돼요.'}</small></div></div>
+  return `${banner()}<section class="done"><div class="buddy">${buddy}<div><h1 id="heading" tabindex="-1">오늘 활동을 모두 마쳤어요!</h1><p>${esc(d.l.title)}</p><small>${app.preview ? '수고했어요. 미리 해 보기라서 기록은 남지 않아요.' : '수고했어요. 선생님께 화면을 보여 주면 기록이 전달돼요.'}</small></div></div>
 <div class="actions">${app.preview ? '' : btn('handIn', '선생님께 보여 주기', { cls: 'primary' })}${btn('pdf', 'PDF 저장')}${btn('print', '인쇄')}</div>
-${names.map((v, i) => `<div class="log"><h2><span aria-hidden="true">✓</span> ${v}</h2>${line(i)}<div class="noprint">${i === 3 ? btn('rethink', '내 생각 고치기', { cls: 'small' }) : btn('look', '다시 보기', { a: i, cls: 'small', more: `aria-label="${v} 다시 보기"` })}</div></div>`).join('')}
+${names.map((v, i) => `<div class="log"><h2>${v}</h2><div>${line(i)}</div><div class="noprint">${i === 3 ? btn('rethink', '내 생각 고치기', { cls: 'plain' }) : btn('look', '다시 보기', { a: i, cls: 'plain', more: `aria-label="${v} 다시 보기"` })}</div></div>`).join('')}
 <div class="actions">${btn('restart', '처음부터 다시 하기')}</div></section>`
 }
 

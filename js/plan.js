@@ -8,7 +8,7 @@ let plan = '', draft = null, editing = null, problem = ''
 const reset = () => { plan = ''; draft = null; editing = null; problem = '' }
 
 export function planPage() {
-  return `<section class="panel plan"><div class="row"><h2 tabindex="-1">${editing ? '수업 고치기' : '지도안으로 복습 만들기'}</h2>${btn('leavePlan', '돌아가기')}</div>
+  return `<section class="plan"><div class="row"><h2 tabindex="-1">${editing ? '수업 고치기' : '지도안으로 복습 만들기'}</h2>${btn('leavePlan', '돌아가기')}</div>
 <p>중학교 1학년 수업 지도안을 붙여 넣거나 파일을 열어 주세요. 이름 등 개인정보는 빼 주세요.</p>
 <div class="filerow"><label class="filebtn">파일 열기<input type="file" class="sr" accept=".txt,.docx,.hwpx,.pdf" data-file="planFile" aria-label="수업 지도안 파일"></label><small id="fileStatus" class="muted" role="status">글자가 있는 PDF, DOCX, HWPX, TXT · 최대 15MB</small></div>
 <label for="raw">지도안 내용</label>

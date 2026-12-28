@@ -20,7 +20,7 @@ const pinInput = hide => `<input id="pin" class="pin ${hide ? 'hide' : ''}" inpu
 
 export function gatePage() {
   const set = !!pin.get()
-  return `<section class="panel gate"><h1 tabindex="-1">선생님 화면이에요</h1>
+  return `<section class="gate"><h1 tabindex="-1">선생님 화면이에요</h1>
 <p>${set ? '선생님 번호 4자리를 눌러 주세요.' : '처음이시면 4자리 번호를 정해 주세요. 다음부터 이 번호로 열어요.'}</p>
 <label for="pin">${set ? '선생님 번호' : '새 선생님 번호'}</label>${pinInput(set)}
 <p id="pinMsg" class="bad" role="alert" hidden></p>
@@ -50,7 +50,7 @@ const GUIDE = `<details><summary>45분 수업 운영 안내</summary><p>8분 · 
 
 function lessonCard(l) {
   const own = !BUILT_IN[l.id], t = esc(l.title)
-  return `<article class="panel lesson"><span class="teal">${esc(l.tag || (l.linked ? '링크로 받은 수업' : '내가 만든 수업') + ' · 낱말 ' + l.pairs.length + '개')}</span><h3 class="topic">${t}</h3><p>${esc(l.about || l.pairs.map(p => p[0]).join(', '))}</p>
+  return `<article class="lesson"><div class="about"><h3 class="topic">${t}</h3><p>${esc(l.about || l.pairs.map(p => p[0]).join(', '))}</p><small>${esc(l.tag || (l.linked ? '링크로 받은 수업' : '내가 만든 수업') + ', 낱말 ' + l.pairs.length + '개')}</small></div>
 <div class="actions">${btn('send', '학생에게 보내기', { a: l.id, cls: 'primary', more: `aria-label="${t} 학생에게 보내기"` })}${btn('startHere', '이 기기에서 시작', { a: l.id, more: `aria-label="${t} 이 기기에서 시작"` })}${btn('preview', '미리 해 보기', { a: l.id, more: `aria-label="${t} 미리 해 보기"` })}</div>
 ${l.kind === 'words' ? `<div class="minor">${btn('editLesson', own ? '고치기' : '고쳐서 새 수업 만들기', { a: l.id, cls: 'plain', more: `aria-label="${t} ${own ? '고치기' : '고쳐서 새 수업 만들기'}"` })}${own ? btn('dropLesson', '삭제', { a: l.id, cls: 'plain', more: `aria-label="${t} 삭제"` }) : ''}</div>` : ''}${l.id === 'heat' ? GUIDE : ''}</article>`
 }
@@ -62,7 +62,7 @@ export function teacherPage() {
 ${note ? `<p class="note" role="status">${esc(note)}</p>` : ''}
 <section aria-labelledby="hLessons"><h2 id="hLessons" class="sect">수업</h2><div class="lessons">${[BUILT_IN.heat, BUILT_IN.state, ...lessons()].map(lessonCard).join('')}</div></section>
 ${classSection()}
-<section class="panel device" aria-labelledby="hDevice"><h2 id="hDevice">이 기기</h2><p>수업과 기록은 이 브라우저에만 저장돼요. 여러 학생이 함께 쓰는 기기라면 수업이 끝난 뒤 기록을 저장하고 지워 주세요.</p>${btn('pinChange', '선생님 번호 바꾸기')}</section>`
+<section class="device" aria-labelledby="hDevice"><h2 id="hDevice">이 기기</h2><p>수업과 기록은 이 브라우저에만 저장돼요. 여러 학생이 함께 쓰는 기기라면 수업이 끝난 뒤 기록을 저장하고 지워 주세요.</p>${btn('pinChange', '선생님 번호 바꾸기')}</section>`
 }
 
 /* ---------- 학급 기록 ---------- */
@@ -77,10 +77,10 @@ const chosen = map => map.get(app.lesson) || map.values().next().value || []
 
 function classSection() {
   const map = groups(), list = chosen(map), title = '<h2 id="hClass" class="sect">학급 기록</h2>'
-  if (!list.length) return `<section aria-labelledby="hClass">${title}<div class="panel empty"><h3>아직 모은 기록이 없어요</h3><ol><li>위 수업에서 ‘학생에게 보내기’를 눌러 QR을 보여 주세요.</li><li>학생은 활동을 마치고 ‘선생님께 보여 주기’를 눌러요.</li><li>선생님 휴대폰 카메라로 학생 화면의 QR을 찍으면 그 휴대폰에 기록이 모여요.</li></ol><p class="muted">학생이 저장한 기록 파일이나, 다른 기기에서 ‘모두 저장’한 파일도 불러올 수 있어요.</p><div class="actions">${load}</div></div></section>`
+  if (!list.length) return `<section aria-labelledby="hClass">${title}<div class="empty"><h3>아직 모은 기록이 없어요</h3><ol><li>위 수업에서 ‘학생에게 보내기’를 눌러 QR을 보여 주세요.</li><li>학생은 활동을 마치고 ‘선생님께 보여 주기’를 눌러요.</li><li>선생님 휴대폰 카메라로 학생 화면의 QR을 찍으면 그 휴대폰에 기록이 모여요.</li></ol><p class="muted">학생이 저장한 기록 파일이나, 다른 기기에서 ‘모두 저장’한 파일도 불러올 수 있어요.</p><div class="actions">${load}</div></div></section>`
   const id = list[0].lesson.id, done = list.filter(r => r.done).length
-  const pick = map.size > 1 ? `<div class="chips" role="group" aria-label="수업 고르기">${[...map].map(([k, v]) => btn('pickLesson', `${esc(v[0].lesson.title)} ${v.length}`, { a: k, cls: k === id ? 'selected' : '', more: `aria-pressed="${k === id}"` })).join('')}</div>` : ''
-  return `<section aria-labelledby="hClass">${title}${pick}<div class="panel"><div class="row"><h3 class="topic">${esc(list[0].lesson.title)}</h3><span class="tag">학생 ${list.length}명 · 마침 ${done}명</span></div>
+  const pick = map.size > 1 ? `<div class="chips" role="group" aria-label="수업 고르기">${[...map].map(([k, v]) => btn('pickLesson', `${esc(v[0].lesson.title)} ${v.length}`, { a: k, cls: k === id ? 'on' : '', more: `aria-pressed="${k === id}"` })).join('')}</div>` : ''
+  return `<section aria-labelledby="hClass">${title}${pick}<div class="class"><div class="row"><h3 class="topic">${esc(list[0].lesson.title)}</h3><span class="count">학생 ${list.length}명 · 마침 ${done}명</span></div>
 ${bars(insight(list))}${table(list)}
 <div class="actions">${load}${btn('saveCSV', '표로 저장(CSV)')}${btn('saveAll', '모두 저장')}${btn('wipeAll', '모두 지우기', { cls: 'danger' })}</div>
 <small class="muted">‘표로 저장’은 지금 보이는 수업만, ‘모두 저장’은 모든 수업을 다른 기기로 옮길 수 있는 파일로 저장해요.</small></div></section>`
@@ -108,7 +108,7 @@ const current = () => allRecords().find(r => r.id === app.record)
 export function recordPage() {
   const r = current()
   if (!r) return `<section class="panel"><h1 tabindex="-1">기록을 찾지 못했어요</h1><p>지워졌거나 다른 기기에 있는 기록이에요.</p>${btn('backTeacher', '학급 기록으로 돌아가기', { cls: 'primary' })}</section>`
-  return `<section class="panel record"><div class="row"><h1 class="topic" tabindex="-1">${esc(who(r))}</h1>${btn('backTeacher', '돌아가기', { cls: 'noprint' })}</div>
+  return `<section class="record"><div class="row"><h1 class="topic" tabindex="-1">${esc(who(r))}</h1>${btn('backTeacher', '돌아가기', { cls: 'noprint' })}</div>
 <p>${esc(r.lesson.title)} · ${stepText(r)}<br><small class="muted">시작 ${stamp(r.start)} · 마지막 활동 ${stamp(r.end)}</small></p>
 <h2>문항별 요약</h2><dl class="results">${questionsOf(r).map(x => { const e = r.q[x.key]; return `<div><dt>${esc(x.label)}</dt><dd>${esc(resultText(x, e))}${e?.h ? `<small class="muted">힌트 ${e.h}번</small>` : ''}</dd></div>` }).join('')}</dl>
 <h2>내 생각</h2><p class="thought">${esc(r.thought || '아직 쓰지 않았어요')}</p>
@@ -119,8 +119,8 @@ ${r.events?.length ? `<details id="fullLog"><summary>상세 기록 ${r.events.le
 
 export function gotPage() {
   const g = app.got || {}
-  if (g.error || !g.r) return `<section class="panel got"><h1 tabindex="-1">기록을 읽지 못했어요</h1><p>링크가 중간에 잘렸을 수 있어요. 학생 화면의 QR을 다시 찍거나, 기록 파일을 받아 주세요.</p><div class="actions">${btn('tab', '학급 기록 보기', { a: 'teacher', cls: 'primary' })}</div></section>`
-  return `<section class="panel got"><div class="check" aria-hidden="true">✓</div><h1 class="topic" tabindex="-1">${esc(who(g.r))} 기록을 ${g.isNew ? '받았어요' : '새로 고쳤어요'}</h1><p>${esc(g.r.lesson.title)} · ${stepText(g.r)}</p><p class="muted">이 기기에 모인 기록 ${g.count}개</p><p>다음 학생 화면의 QR을 이어서 찍어 주세요.</p><div class="actions">${btn('tab', '학급 기록 보기', { a: 'teacher' })}</div></section>`
+  if (g.error || !g.r) return `<section class="got"><h1 tabindex="-1">기록을 읽지 못했어요</h1><p>링크가 중간에 잘렸을 수 있어요. 학생 화면의 QR을 다시 찍거나, 기록 파일을 받아 주세요.</p><div class="actions">${btn('tab', '학급 기록 보기', { a: 'teacher', cls: 'primary' })}</div></section>`
+  return `<section class="got"><h1 class="topic" tabindex="-1">${esc(who(g.r))} 기록을 ${g.isNew ? '받았어요' : '새로 고쳤어요'}</h1><p>${esc(g.r.lesson.title)} · ${stepText(g.r)}</p><p class="muted">이 기기에 모인 기록 ${g.count}개</p><p>다음 학생 화면의 QR을 이어서 찍어 주세요.</p><div class="actions">${btn('tab', '학급 기록 보기', { a: 'teacher' })}</div></section>`
 }
 
 /* ---------- 동작 ---------- */

@@ -5,7 +5,7 @@ import { icon } from './art.js'
 let reading = null
 const HELP = '소리를 재생할 수 없어요. 기기의 음성 설정을 확인해 주세요.'
 const status = t => { const e = $('audioStatus'); if (e) e.textContent = t }
-const face = on => { const b = document.querySelector('[data-act=read]'); if (!b) return; b.setAttribute('aria-pressed', on); b.innerHTML = on ? '<span class="icon" aria-hidden="true">■</span>멈춰요' : `<span class="icon">${icon(6)}</span>읽어 주세요` }
+const face = on => { const b = document.querySelector('[data-act=read]'); if (!b) return; b.setAttribute('aria-pressed', on); b.innerHTML = on ? '<span class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12v12H6z"/></svg></span>멈춰요' : `<span class="icon">${icon(6)}</span>읽어 주세요` }
 
 export function stopReading(message = '') {
   if (!reading) return
