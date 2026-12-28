@@ -1,5 +1,6 @@
 // 시작, 화면 전환, 이벤트 연결
-import { $, app, actions, inputs, on, btn, render, setRender, go, save, prefs, savePrefs, say, openDialog, closeDialog, watchDialog, bringOld, activeId, lessonById, sessions, startLesson, started, keepLesson, keepRecord, records } from './core.js'
+import { fresh } from './summary.js'
+import { resetView, $, app, actions, inputs, on, btn, render, setRender, go, save, prefs, savePrefs, say, openDialog, closeDialog, watchDialog, bringOld, activeId, lessonById, sessions, startLesson, started, keepLesson, keepRecord, records } from './core.js'
 import { heatLesson } from './lessons.js'
 import { readLesson, readRecord } from './share.js'
 import { icon } from './art.js'
@@ -7,8 +8,12 @@ import { stopReading, stopVoice } from './speech.js'
 import { studentPage, clock } from './student.js'
 import { gatePage, teacherPage, recordPage, gotPage } from './teacher.js'
 import { planPage } from './plan.js'
+import { unitsPage } from './units.js'
+import { libraryPage } from './library.js'
+import { builtin } from './plans.js'
+import { aiCheck } from './ai.js'
 
-const pages = { student: studentPage, gate: gatePage, teacher: teacherPage, plan: planPage, record: recordPage, got: gotPage }
+const pages = { student: studentPage, gate: gatePage, teacher: teacherPage, plan: planPage, record: recordPage, got: gotPage, units: unitsPage, library: libraryPage }
 const RESUME_AFTER = 20 * 60000 // 이보다 오래 지난 활동은 이어 할지 물어본다
 
 setRender((o = {}) => {
@@ -41,8 +46,11 @@ on({
     app.open = false; app.ask = false
     go('student')
   },
-  endPreview: () => { stopVoice(); app.preview = false; app.english = false; startLesson(lessonById(activeId()) || heatLesson); go('teacher') },
+  endPreview: () => { stopVoice(); const to = app.back || 'teacher'; app.back = null; app.preview = false; app.english = false; startLesson(lessonById(activeId()) || heatLesson); go(to) },
 })
+
+on({ retryLink: () => { closeDialog(); location.hash = app.lastLink } })
+document.addEventListener('trylesson', () => { app.preview = true; app.d = fresh(app.tryLesson); resetView(); go('student') })
 
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && !el.disabled) actions[el.dataset.act]?.(el.dataset.a || '', el) })
 document.addEventListener('input', e => inputs[e.target.dataset?.in]?.(e.target, e))
@@ -61,17 +69,23 @@ async function openLink() {
     app.mode = 'got'
     return true
   }
+  const hash = '#l=' + m[2]
   try {
-    const l = await readLesson(m[2])
+    const l = await readLesson(m[2], builtin)
     keepLesson(l, true); prefs.student = true; savePrefs()
     app.preview = false; app.open = false
     startLesson(l); app.ask = stale(app.d); app.mode = 'student'
-  } catch { app.badLink = true }
+  } catch (e) { app.badLink = /fetch|data \d|network|load failed/i.test(e.message) ? 'net' : 'bad'; app.lastLink = hash }
   return true
 }
 const stale = d => started(d) && (d.finished || Date.now() - (d.at || 0) > RESUME_AFTER)
 addEventListener('hashchange', async () => { stopVoice(); closeDialog(); if (await openLink()) { render({ top: true }); warnLink() } })
-function warnLink() { if (!app.badLink) return; app.badLink = false; openDialog(`<h2>수업 링크를 열 수 없어요</h2><p>링크가 잘렸거나 브라우저가 오래됐을 수 있어요. 선생님께 QR 코드를 다시 보여 달라고 해 주세요.</p><div class="actions">${btn('closeDialog', '확인', { cls: 'primary' })}</div>`, 'narrow') }
+function warnLink() {
+  if (!app.badLink) return
+  const net = app.badLink === 'net'
+  app.badLink = false
+  if (net) return openDialog(`<h2>수업을 불러오지 못했어요</h2><p>인터넷 연결이 끊겼을 수 있어요. 연결을 확인하고 다시 눌러 주세요.</p><div class="actions">${btn('retryLink', '다시 불러오기', { cls: 'primary' })}${btn('closeDialog', '닫기')}</div>`, 'narrow')
+  openDialog(`<h2>수업 링크를 열 수 없어요</h2><p>링크가 잘렸거나 브라우저가 오래됐을 수 있어요. 선생님께 QR 코드를 다시 보여 달라고 해 주세요.</p><div class="actions">${btn('closeDialog', '확인', { cls: 'primary' })}</div>`, 'narrow') }
 
 bringOld()
 watchDialog()
@@ -80,3 +94,4 @@ size()
 await openLink()
 render({ top: true })
 warnLink()
+aiCheck()

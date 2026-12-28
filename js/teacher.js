@@ -3,6 +3,8 @@ import { $, esc, app, on, onInput, btn, go, render, say, pin, prefs, savePrefs, 
 import { BUILT_IN } from './lessons.js'
 import { fresh, questionsOf, stepText, firstTry, resultText, insight, stamp, toCSV } from './summary.js'
 import { lessonCode } from './share.js'
+import { builtin } from './plans.js'
+import { editSet } from './units.js'
 import { qrSVG } from './qr.js'
 import { downloadPDF, exportJSON, readFiles } from './report.js'
 
@@ -50,15 +52,15 @@ const GUIDE = `<details><summary>45분 수업 운영 안내</summary><p>8분 · 
 
 function lessonCard(l) {
   const own = !BUILT_IN[l.id], t = esc(l.title)
-  return `<article class="lesson"><div class="about"><h3 class="topic">${t}</h3><p>${esc(l.about || l.pairs.map(p => p[0]).join(', '))}</p><small>${esc(l.tag || (l.linked ? '링크로 받은 수업' : '내가 만든 수업') + ', 낱말 ' + l.pairs.length + '개')}</small></div>
+  return `<article class="lesson"><div class="about"><h3 class="topic">${t}</h3><p>${esc(l.about || l.pairs.map(p => p[0]).join(', '))}</p><small>${esc(l.tag || (l.linked ? '링크로 받은 수업' : '내가 만든 수업') + (l.kind === 'set' ? '' : ', 낱말 ' + l.pairs.length + '개'))}</small></div>
 <div class="actions">${btn('send', '학생에게 보내기', { a: l.id, cls: 'primary', more: `aria-label="${t} 학생에게 보내기"` })}${btn('startHere', '이 기기에서 시작', { a: l.id, more: `aria-label="${t} 이 기기에서 시작"` })}${btn('preview', '미리 해 보기', { a: l.id, more: `aria-label="${t} 미리 해 보기"` })}</div>
-${l.kind === 'words' ? `<div class="minor">${btn('editLesson', own ? '고치기' : '고쳐서 새 수업 만들기', { a: l.id, cls: 'plain', more: `aria-label="${t} ${own ? '고치기' : '고쳐서 새 수업 만들기'}"` })}${own ? btn('dropLesson', '삭제', { a: l.id, cls: 'plain', more: `aria-label="${t} 삭제"` }) : ''}</div>` : ''}${l.id === 'heat' ? GUIDE : ''}</article>`
+${l.kind === 'set' ? `<div class="minor">${l.src && !l.linked ? btn('editSet', '문항 고치기', { a: l.id, cls: 'plain', more: `aria-label="${t} 문항 고치기"` }) : ''}${btn('dropLesson', '삭제', { a: l.id, cls: 'plain', more: `aria-label="${t} 삭제"` })}</div>` : ''}${l.kind === 'words' ? `<div class="minor">${btn('editLesson', own ? '고치기' : '고쳐서 새 수업 만들기', { a: l.id, cls: 'plain', more: `aria-label="${t} ${own ? '고치기' : '고쳐서 새 수업 만들기'}"` })}${own ? btn('dropLesson', '삭제', { a: l.id, cls: 'plain', more: `aria-label="${t} 삭제"` }) : ''}</div>` : ''}${l.id === 'heat' ? GUIDE : ''}</article>`
 }
 
 export function teacherPage() {
   const note = app.note
   app.note = ''
-  return `<div class="row"><h1 tabindex="-1">교사 수업 관리</h1>${btn('newPlan', '수업 지도안 넣기', { cls: 'primary' })}</div>
+  return `<div class="row"><h1 tabindex="-1">교사 수업 관리</h1></div><div class="actions top">${btn('openUnits', '단원으로 복습 만들기', { cls: 'primary' })}${btn('newPlan', '수업 지도안 넣기')}${btn('openLibrary', '지도안 관리')}</div>
 ${note ? `<p class="note" role="status">${esc(note)}</p>` : ''}
 <section aria-labelledby="hLessons"><h2 id="hLessons" class="sect">수업</h2><div class="lessons">${[BUILT_IN.heat, BUILT_IN.state, ...lessons()].map(lessonCard).join('')}</div></section>
 ${classSection()}
@@ -127,7 +129,7 @@ export function gotPage() {
 async function send(id) {
   const l = lessonById(id)
   if (!l) return
-  const url = location.origin + location.pathname + '#l=' + await lessonCode(l), qr = qrSVG(url, '학생용 수업 QR 코드')
+  const url = location.origin + location.pathname + '#l=' + await lessonCode(l, builtin), qr = qrSVG(url, '학생용 수업 QR 코드')
   const local = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname)
   openDialog(`<div class="row"><h2 class="topic">${esc(l.title)}</h2>${btn('closeDialog', '닫기')}</div>
 ${local ? '<p class="note warn">지금 주소는 이 컴퓨터에서만 열려요. 사이트에 올린 주소에서 보내 주세요.</p>' : ''}
@@ -147,6 +149,7 @@ function rename(value) {
 }
 
 on({
+  editSet: id => editSet(lessonById(id)),
   pinCheck,
   pinMake: async () => {
     const v = $('pin').value
@@ -173,7 +176,7 @@ on({
     $('copyMsg').textContent = ok ? '링크를 복사했어요.' : '복사하지 못했어요. 링크를 길게 눌러 직접 복사해 주세요.'
   },
   startHere: id => { const l = lessonById(id); if (!l) return; startLesson(l); app.open = false; app.ask = started(app.d); go('student') },
-  preview: id => { const l = lessonById(id); if (!l) return; app.preview = true; app.d = fresh(l); resetView(); go('student') },
+  preview: id => { const l = lessonById(id); if (!l) return; app.back = null; app.preview = true; app.d = fresh(l); resetView(); go('student') },
   dropLesson: async id => {
     const l = lessonById(id)
     if (!l || !await confirmBox({ title: '이 수업을 지울까요?', body: `‘${esc(l.title)}’ 수업이 목록에서 사라져요. 학생 기록은 그대로 남아요.`, ok: '수업 지우기', danger: true })) return

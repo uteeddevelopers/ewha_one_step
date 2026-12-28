@@ -1,0 +1,1517 @@
+[
+ {
+  "id": "m01",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 1,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "1. 소인수분해",
+  "minor": "소수와 합성수",
+  "topic": "소수와 합성수 구별하기",
+  "standards": [
+   "9수01-01"
+  ]
+ },
+ {
+  "id": "m02",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 2,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "1. 소인수분해",
+  "minor": "거듭제곱",
+  "topic": "거듭제곱으로 나타내기",
+  "standards": [
+   "9수01-01"
+  ]
+ },
+ {
+  "id": "m03",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 3,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "1. 소인수분해",
+  "minor": "소인수분해",
+  "topic": "자연수를 소인수분해하기",
+  "standards": [
+   "9수01-01"
+  ]
+ },
+ {
+  "id": "m04",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 4,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "1. 소인수분해",
+  "minor": "최대공약수",
+  "topic": "소인수분해로 최대공약수 구하기",
+  "standards": [
+   "9수01-02"
+  ]
+ },
+ {
+  "id": "m05",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 5,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "1. 소인수분해",
+  "minor": "최소공배수",
+  "topic": "소인수분해로 최소공배수 구하기",
+  "standards": [
+   "9수01-02"
+  ]
+ },
+ {
+  "id": "m06",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 6,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "2. 정수와 유리수",
+  "minor": "정수와 유리수의 뜻",
+  "topic": "양수와 음수, 정수와 유리수",
+  "standards": [
+   "9수01-03"
+  ]
+ },
+ {
+  "id": "m07",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 7,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "2. 정수와 유리수",
+  "minor": "수의 대소 관계",
+  "topic": "절댓값과 수의 대소 관계",
+  "standards": [
+   "9수01-04"
+  ]
+ },
+ {
+  "id": "m08",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 8,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "2. 정수와 유리수",
+  "minor": "덧셈과 뺄셈",
+  "topic": "정수와 유리수의 덧셈",
+  "standards": [
+   "9수01-05"
+  ]
+ },
+ {
+  "id": "m09",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 9,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "2. 정수와 유리수",
+  "minor": "덧셈과 뺄셈",
+  "topic": "정수와 유리수의 뺄셈",
+  "standards": [
+   "9수01-05"
+  ]
+ },
+ {
+  "id": "m10",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 10,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "2. 정수와 유리수",
+  "minor": "곱셈과 나눗셈",
+  "topic": "정수와 유리수의 곱셈",
+  "standards": [
+   "9수01-05"
+  ]
+ },
+ {
+  "id": "m11",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 11,
+  "major": "Ⅰ. 수와 연산",
+  "middle": "2. 정수와 유리수",
+  "minor": "곱셈과 나눗셈",
+  "topic": "나눗셈과 혼합 계산",
+  "standards": [
+   "9수01-05"
+  ]
+ },
+ {
+  "id": "m12",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 12,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "1. 문자의 사용과 식",
+  "minor": "문자를 사용한 식",
+  "topic": "문자를 사용한 식과 기호의 생략",
+  "standards": [
+   "9수02-01"
+  ]
+ },
+ {
+  "id": "m13",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 13,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "1. 문자의 사용과 식",
+  "minor": "식의 값",
+  "topic": "대입과 식의 값",
+  "standards": [
+   "9수02-01"
+  ]
+ },
+ {
+  "id": "m14",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 14,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "1. 문자의 사용과 식",
+  "minor": "일차식",
+  "topic": "일차식의 뜻과 수의 곱셈·나눗셈",
+  "standards": [
+   "9수02-02"
+  ]
+ },
+ {
+  "id": "m15",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 15,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "1. 문자의 사용과 식",
+  "minor": "일차식",
+  "topic": "일차식의 덧셈과 뺄셈",
+  "standards": [
+   "9수02-02"
+  ]
+ },
+ {
+  "id": "m16",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 16,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "2. 일차방정식",
+  "minor": "방정식과 해",
+  "topic": "등식, 방정식, 항등식과 해",
+  "standards": [
+   "9수02-03"
+  ]
+ },
+ {
+  "id": "m17",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 17,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "2. 일차방정식",
+  "minor": "등식의 성질",
+  "topic": "등식의 성질",
+  "standards": [
+   "9수02-03"
+  ]
+ },
+ {
+  "id": "m18",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 18,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "2. 일차방정식",
+  "minor": "일차방정식의 풀이",
+  "topic": "일차방정식 풀기",
+  "standards": [
+   "9수02-04"
+  ]
+ },
+ {
+  "id": "m19",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 19,
+  "major": "Ⅱ. 문자와 식",
+  "middle": "2. 일차방정식",
+  "minor": "일차방정식의 활용",
+  "topic": "일차방정식으로 문제 해결하기",
+  "standards": [
+   "9수02-04"
+  ]
+ },
+ {
+  "id": "m20",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 20,
+  "major": "Ⅲ. 좌표평면과 그래프",
+  "middle": "1. 좌표평면과 그래프",
+  "minor": "순서쌍과 좌표",
+  "topic": "순서쌍과 좌표, 사분면",
+  "standards": [
+   "9수02-05"
+  ]
+ },
+ {
+  "id": "m21",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 21,
+  "major": "Ⅲ. 좌표평면과 그래프",
+  "middle": "1. 좌표평면과 그래프",
+  "minor": "그래프",
+  "topic": "상황을 그래프로 나타내고 해석하기",
+  "standards": [
+   "9수02-06"
+  ]
+ },
+ {
+  "id": "m22",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 22,
+  "major": "Ⅲ. 좌표평면과 그래프",
+  "middle": "2. 정비례와 반비례",
+  "minor": "정비례",
+  "topic": "정비례 관계와 그래프",
+  "standards": [
+   "9수02-07"
+  ]
+ },
+ {
+  "id": "m23",
+  "subject": "math",
+  "grade": 1,
+  "semester": 1,
+  "order": 23,
+  "major": "Ⅲ. 좌표평면과 그래프",
+  "middle": "2. 정비례와 반비례",
+  "minor": "반비례",
+  "topic": "반비례 관계와 그래프",
+  "standards": [
+   "9수02-07"
+  ]
+ },
+ {
+  "id": "m24",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 24,
+  "major": "Ⅳ. 기본 도형",
+  "middle": "1. 기본 도형",
+  "minor": "점, 선, 면",
+  "topic": "점·선·면과 두 점 사이의 거리",
+  "standards": [
+   "9수03-01"
+  ]
+ },
+ {
+  "id": "m25",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 25,
+  "major": "Ⅳ. 기본 도형",
+  "middle": "1. 기본 도형",
+  "minor": "각",
+  "topic": "각과 맞꼭지각, 수직",
+  "standards": [
+   "9수03-01"
+  ]
+ },
+ {
+  "id": "m26",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 26,
+  "major": "Ⅳ. 기본 도형",
+  "middle": "1. 기본 도형",
+  "minor": "위치 관계",
+  "topic": "점, 직선, 평면의 위치 관계",
+  "standards": [
+   "9수03-01"
+  ]
+ },
+ {
+  "id": "m27",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 27,
+  "major": "Ⅳ. 기본 도형",
+  "middle": "1. 기본 도형",
+  "minor": "평행선의 성질",
+  "topic": "동위각과 엇각",
+  "standards": [
+   "9수03-02"
+  ]
+ },
+ {
+  "id": "m28",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 28,
+  "major": "Ⅳ. 기본 도형",
+  "middle": "2. 작도와 합동",
+  "minor": "삼각형의 작도",
+  "topic": "간단한 작도와 삼각형의 작도",
+  "standards": [
+   "9수03-03"
+  ]
+ },
+ {
+  "id": "m29",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 29,
+  "major": "Ⅳ. 기본 도형",
+  "middle": "2. 작도와 합동",
+  "minor": "삼각형의 합동",
+  "topic": "삼각형의 합동 조건",
+  "standards": [
+   "9수03-04"
+  ]
+ },
+ {
+  "id": "m30",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 30,
+  "major": "Ⅴ. 평면도형의 성질",
+  "middle": "1. 다각형",
+  "minor": "대각선과 삼각형의 각",
+  "topic": "다각형의 대각선, 삼각형의 내각과 외각",
+  "standards": [
+   "9수03-05"
+  ]
+ },
+ {
+  "id": "m31",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 31,
+  "major": "Ⅴ. 평면도형의 성질",
+  "middle": "1. 다각형",
+  "minor": "다각형의 내각과 외각",
+  "topic": "다각형의 내각과 외각의 크기의 합",
+  "standards": [
+   "9수03-05"
+  ]
+ },
+ {
+  "id": "m32",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 32,
+  "major": "Ⅴ. 평면도형의 성질",
+  "middle": "2. 원과 부채꼴",
+  "minor": "부채꼴의 뜻과 성질",
+  "topic": "중심각의 크기와 호, 넓이의 관계",
+  "standards": [
+   "9수03-06"
+  ]
+ },
+ {
+  "id": "m33",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 33,
+  "major": "Ⅴ. 평면도형의 성질",
+  "middle": "2. 원과 부채꼴",
+  "minor": "호의 길이와 넓이",
+  "topic": "부채꼴의 호의 길이와 넓이",
+  "standards": [
+   "9수03-06"
+  ]
+ },
+ {
+  "id": "m34",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 34,
+  "major": "Ⅵ. 입체도형의 성질",
+  "middle": "1. 다면체와 회전체",
+  "minor": "다면체",
+  "topic": "다면체와 정다면체",
+  "standards": [
+   "9수03-07"
+  ]
+ },
+ {
+  "id": "m35",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 35,
+  "major": "Ⅵ. 입체도형의 성질",
+  "middle": "1. 다면체와 회전체",
+  "minor": "회전체",
+  "topic": "회전체와 그 성질",
+  "standards": [
+   "9수03-07"
+  ]
+ },
+ {
+  "id": "m36",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 36,
+  "major": "Ⅵ. 입체도형의 성질",
+  "middle": "2. 겉넓이와 부피",
+  "minor": "기둥",
+  "topic": "기둥의 겉넓이와 부피",
+  "standards": [
+   "9수03-08"
+  ]
+ },
+ {
+  "id": "m37",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 37,
+  "major": "Ⅵ. 입체도형의 성질",
+  "middle": "2. 겉넓이와 부피",
+  "minor": "뿔",
+  "topic": "뿔의 겉넓이와 부피",
+  "standards": [
+   "9수03-08"
+  ]
+ },
+ {
+  "id": "m38",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 38,
+  "major": "Ⅵ. 입체도형의 성질",
+  "middle": "2. 겉넓이와 부피",
+  "minor": "구",
+  "topic": "구의 겉넓이와 부피",
+  "standards": [
+   "9수03-08"
+  ]
+ },
+ {
+  "id": "m39",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 39,
+  "major": "Ⅶ. 통계",
+  "middle": "1. 자료의 정리와 해석",
+  "minor": "대푯값",
+  "topic": "평균, 중앙값, 최빈값",
+  "standards": [
+   "9수04-01"
+  ]
+ },
+ {
+  "id": "m40",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 40,
+  "major": "Ⅶ. 통계",
+  "middle": "1. 자료의 정리와 해석",
+  "minor": "줄기와 잎 그림, 도수분포표",
+  "topic": "줄기와 잎 그림과 도수분포표",
+  "standards": [
+   "9수04-02"
+  ]
+ },
+ {
+  "id": "m41",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 41,
+  "major": "Ⅶ. 통계",
+  "middle": "1. 자료의 정리와 해석",
+  "minor": "히스토그램과 도수분포다각형",
+  "topic": "히스토그램과 도수분포다각형",
+  "standards": [
+   "9수04-02"
+  ]
+ },
+ {
+  "id": "m42",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 42,
+  "major": "Ⅶ. 통계",
+  "middle": "1. 자료의 정리와 해석",
+  "minor": "상대도수",
+  "topic": "상대도수와 그 그래프",
+  "standards": [
+   "9수04-03"
+  ]
+ },
+ {
+  "id": "m43",
+  "subject": "math",
+  "grade": 1,
+  "semester": 2,
+  "order": 43,
+  "major": "Ⅶ. 통계",
+  "middle": "2. 통계적 문제 해결",
+  "minor": "통계적 탐구",
+  "topic": "통계적 탐구 문제 해결하기",
+  "standards": [
+   "9수04-04"
+  ]
+ },
+ {
+  "id": "k01",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 1,
+  "major": "Ⅰ. 마음을 표현하는 문학",
+  "middle": "1. 시의 표현",
+  "minor": "운율",
+  "topic": "운율을 이루는 요소와 효과",
+  "standards": [
+   "9국05-01"
+  ]
+ },
+ {
+  "id": "k02",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 2,
+  "major": "Ⅰ. 마음을 표현하는 문학",
+  "middle": "1. 시의 표현",
+  "minor": "비유",
+  "topic": "직유, 은유, 의인의 표현 효과",
+  "standards": [
+   "9국05-01"
+  ]
+ },
+ {
+  "id": "k03",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 3,
+  "major": "Ⅰ. 마음을 표현하는 문학",
+  "middle": "1. 시의 표현",
+  "minor": "상징",
+  "topic": "상징의 뜻과 비유와의 차이",
+  "standards": [
+   "9국05-01"
+  ]
+ },
+ {
+  "id": "k04",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 4,
+  "major": "Ⅰ. 마음을 표현하는 문학",
+  "middle": "2. 정서를 표현하는 글",
+  "minor": "정서 표현하기",
+  "topic": "경험과 정서를 진솔하게 표현하기",
+  "standards": [
+   "9국03-05",
+   "9국05-01"
+  ]
+ },
+ {
+  "id": "k05",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 5,
+  "major": "Ⅱ. 추론하며 읽고 듣기",
+  "middle": "1. 추론하며 읽기",
+  "minor": "글의 단서로 추론하기",
+  "topic": "생략된 내용 추론하기",
+  "standards": [
+   "9국02-03"
+  ]
+ },
+ {
+  "id": "k06",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 6,
+  "major": "Ⅱ. 추론하며 읽고 듣기",
+  "middle": "1. 추론하며 읽기",
+  "minor": "의도와 관점 추론하기",
+  "topic": "글쓴이의 의도와 관점 추론하기",
+  "standards": [
+   "9국02-03"
+  ]
+ },
+ {
+  "id": "k07",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 7,
+  "major": "Ⅱ. 추론하며 읽고 듣기",
+  "middle": "2. 추론하며 듣기",
+  "minor": "화자의 의도 추론하기",
+  "topic": "말하는 이의 의도와 관점 추론하며 듣기",
+  "standards": [
+   "9국01-01"
+  ]
+ },
+ {
+  "id": "k08",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 8,
+  "major": "Ⅲ. 단어의 갈래",
+  "middle": "1. 품사의 이해",
+  "minor": "품사 분류 기준",
+  "topic": "형태, 기능, 의미에 따른 단어 분류",
+  "standards": [
+   "9국04-03"
+  ]
+ },
+ {
+  "id": "k09",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 9,
+  "major": "Ⅲ. 단어의 갈래",
+  "middle": "1. 품사의 이해",
+  "minor": "체언",
+  "topic": "명사, 대명사, 수사",
+  "standards": [
+   "9국04-03"
+  ]
+ },
+ {
+  "id": "k10",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 10,
+  "major": "Ⅲ. 단어의 갈래",
+  "middle": "1. 품사의 이해",
+  "minor": "용언",
+  "topic": "동사와 형용사",
+  "standards": [
+   "9국04-03"
+  ]
+ },
+ {
+  "id": "k11",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 11,
+  "major": "Ⅲ. 단어의 갈래",
+  "middle": "1. 품사의 이해",
+  "minor": "수식언",
+  "topic": "관형사와 부사",
+  "standards": [
+   "9국04-03"
+  ]
+ },
+ {
+  "id": "k12",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 12,
+  "major": "Ⅲ. 단어의 갈래",
+  "middle": "1. 품사의 이해",
+  "minor": "관계언과 독립언",
+  "topic": "조사와 감탄사",
+  "standards": [
+   "9국04-03"
+  ]
+ },
+ {
+  "id": "k13",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 13,
+  "major": "Ⅳ. 정보를 전하는 글",
+  "middle": "1. 자료를 활용한 글쓰기",
+  "minor": "자료 활용하기",
+  "topic": "여러 자료를 활용해 정보를 전달하는 글 쓰기",
+  "standards": [
+   "9국03-02"
+  ]
+ },
+ {
+  "id": "k14",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 14,
+  "major": "Ⅳ. 정보를 전하는 글",
+  "middle": "1. 자료를 활용한 글쓰기",
+  "minor": "쓰기 윤리",
+  "topic": "자료의 출처와 쓰기 윤리",
+  "standards": [
+   "9국03-02",
+   "9국03-09"
+  ]
+ },
+ {
+  "id": "k15",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 15,
+  "major": "Ⅴ. 성장과 매체",
+  "middle": "1. 성장 이야기",
+  "minor": "문학과 성장",
+  "topic": "인물의 성장을 다룬 작품 읽기",
+  "standards": [
+   "9국05-03"
+  ]
+ },
+ {
+  "id": "k16",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 1,
+  "order": 16,
+  "major": "Ⅴ. 성장과 매체",
+  "middle": "2. 생활 속 매체",
+  "minor": "대중매체와 개인 방송",
+  "topic": "대중매체와 개인 인터넷 방송 비교하기",
+  "standards": [
+   "9국06-01"
+  ]
+ },
+ {
+  "id": "k17",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 17,
+  "major": "Ⅵ. 갈등과 이야기",
+  "middle": "1. 문학 속의 갈등",
+  "minor": "갈등의 종류",
+  "topic": "내적 갈등과 외적 갈등",
+  "standards": [
+   "9국05-02"
+  ]
+ },
+ {
+  "id": "k18",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 18,
+  "major": "Ⅵ. 갈등과 이야기",
+  "middle": "1. 문학 속의 갈등",
+  "minor": "갈등의 진행과 해결",
+  "topic": "갈등의 진행 과정과 사건 전개",
+  "standards": [
+   "9국05-02"
+  ]
+ },
+ {
+  "id": "k19",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 19,
+  "major": "Ⅶ. 함께 해결하는 토의",
+  "middle": "1. 문제를 해결하는 토의",
+  "minor": "토의의 과정",
+  "topic": "토의의 절차와 참여자의 역할",
+  "standards": [
+   "9국01-07"
+  ]
+ },
+ {
+  "id": "k20",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 20,
+  "major": "Ⅶ. 함께 해결하는 토의",
+  "middle": "1. 문제를 해결하는 토의",
+  "minor": "대안 마련하기",
+  "topic": "의견을 조정해 대안 마련하기",
+  "standards": [
+   "9국01-07"
+  ]
+ },
+ {
+  "id": "k21",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 21,
+  "major": "Ⅷ. 요약하며 읽기",
+  "middle": "1. 글을 요약하는 방법",
+  "minor": "요약 규칙",
+  "topic": "선택, 삭제, 일반화, 재구성으로 요약하기",
+  "standards": [
+   "9국02-02"
+  ]
+ },
+ {
+  "id": "k22",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 22,
+  "major": "Ⅷ. 요약하며 읽기",
+  "middle": "1. 글을 요약하는 방법",
+  "minor": "글의 구조와 요약",
+  "topic": "글의 구조를 고려해 요약하기",
+  "standards": [
+   "9국02-02"
+  ]
+ },
+ {
+  "id": "k23",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 23,
+  "major": "Ⅷ. 요약하며 읽기",
+  "middle": "2. 읽기 점검하기",
+  "minor": "읽기 과정 점검",
+  "topic": "읽기 과정을 점검하고 조정하기",
+  "standards": [
+   "9국02-08"
+  ]
+ },
+ {
+  "id": "k24",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 24,
+  "major": "Ⅸ. 주장하고 고쳐 쓰기",
+  "middle": "1. 주장하는 글",
+  "minor": "주장과 근거",
+  "topic": "타당한 근거로 주장 뒷받침하기",
+  "standards": [
+   "9국03-03"
+  ]
+ },
+ {
+  "id": "k25",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 25,
+  "major": "Ⅸ. 주장하고 고쳐 쓰기",
+  "middle": "1. 주장하는 글",
+  "minor": "주장하는 글 쓰기",
+  "topic": "주장하는 글의 짜임과 표현",
+  "standards": [
+   "9국03-03"
+  ]
+ },
+ {
+  "id": "k26",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 26,
+  "major": "Ⅸ. 주장하고 고쳐 쓰기",
+  "middle": "2. 고쳐쓰기",
+  "minor": "고쳐쓰기",
+  "topic": "독자를 고려해 글 고쳐 쓰기",
+  "standards": [
+   "9국03-08"
+  ]
+ },
+ {
+  "id": "k27",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 27,
+  "major": "Ⅹ. 존중하는 언어와 매체 소통",
+  "middle": "1. 존중하는 대화",
+  "minor": "공감하며 대화하기",
+  "topic": "경청과 공감적 반응",
+  "standards": [
+   "9국01-04"
+  ]
+ },
+ {
+  "id": "k28",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 28,
+  "major": "Ⅹ. 존중하는 언어와 매체 소통",
+  "middle": "1. 존중하는 대화",
+  "minor": "언어폭력과 존중 표현",
+  "topic": "언어폭력의 문제와 존중하는 표현",
+  "standards": [
+   "9국01-10"
+  ]
+ },
+ {
+  "id": "k29",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 29,
+  "major": "Ⅹ. 존중하는 언어와 매체 소통",
+  "middle": "2. 다양한 언어와 매체",
+  "minor": "어휘의 다양성",
+  "topic": "세대·분야·매체에 따른 어휘",
+  "standards": [
+   "9국04-07"
+  ]
+ },
+ {
+  "id": "k30",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 30,
+  "major": "Ⅹ. 존중하는 언어와 매체 소통",
+  "middle": "2. 다양한 언어와 매체",
+  "minor": "상호 작용적 매체",
+  "topic": "소통 맥락과 상호 작용적 매체 분석하기",
+  "standards": [
+   "9국06-02"
+  ]
+ },
+ {
+  "id": "k31",
+  "subject": "kor",
+  "grade": 1,
+  "semester": 2,
+  "order": 31,
+  "major": "Ⅹ. 존중하는 언어와 매체 소통",
+  "middle": "2. 다양한 언어와 매체",
+  "minor": "매체 소통의 책임",
+  "topic": "매체 소통에서의 권리와 책임",
+  "standards": [
+   "9국06-04"
+  ]
+ },
+ {
+  "id": "e01",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 1,
+  "major": "Ⅰ. 나와 친구 소개",
+  "middle": "1. 만남과 소개",
+  "minor": "인사와 자기소개",
+  "topic": "인사하고 자기소개하기",
+  "standards": [
+   "9영01-02",
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e02",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 2,
+  "major": "Ⅰ. 나와 친구 소개",
+  "middle": "2. be동사",
+  "minor": "be동사 현재형",
+  "topic": "be동사 현재형으로 소개하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e03",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 3,
+  "major": "Ⅰ. 나와 친구 소개",
+  "middle": "2. be동사",
+  "minor": "be동사의 부정문과 의문문",
+  "topic": "be동사로 묻고 부정하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e04",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 4,
+  "major": "Ⅱ. 학교생활과 하루 일과",
+  "middle": "1. 일반동사",
+  "minor": "일반동사 현재형",
+  "topic": "일반동사 현재형과 3인칭 단수",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e05",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 5,
+  "major": "Ⅱ. 학교생활과 하루 일과",
+  "middle": "1. 일반동사",
+  "minor": "일반동사의 부정문과 의문문",
+  "topic": "do, does로 묻고 부정하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e06",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 6,
+  "major": "Ⅱ. 학교생활과 하루 일과",
+  "middle": "2. 하루 일과",
+  "minor": "시간 표현",
+  "topic": "시각과 요일, 때를 나타내는 전치사",
+  "standards": [
+   "9영01-02",
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e07",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 7,
+  "major": "Ⅱ. 학교생활과 하루 일과",
+  "middle": "2. 하루 일과",
+  "minor": "빈도 표현",
+  "topic": "빈도부사로 습관 말하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e08",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 8,
+  "major": "Ⅲ. 지금 하는 일과 좋아하는 일",
+  "middle": "1. 지금 하는 일",
+  "minor": "현재진행형",
+  "topic": "현재진행형으로 지금 하는 일 말하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e09",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 9,
+  "major": "Ⅲ. 지금 하는 일과 좋아하는 일",
+  "middle": "2. 능력과 취미",
+  "minor": "조동사 can",
+  "topic": "can으로 능력과 허락 말하기",
+  "standards": [
+   "9영02-03",
+   "9영02-10"
+  ]
+ },
+ {
+  "id": "e10",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 10,
+  "major": "Ⅲ. 지금 하는 일과 좋아하는 일",
+  "middle": "2. 능력과 취미",
+  "minor": "취미와 관심사",
+  "topic": "동명사로 취미와 관심사 말하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e11",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 11,
+  "major": "Ⅳ. 우리 동네와 길 안내",
+  "middle": "1. 우리 동네",
+  "minor": "There is와 There are",
+  "topic": "There is/are로 장소 설명하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e12",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 12,
+  "major": "Ⅳ. 우리 동네와 길 안내",
+  "middle": "1. 우리 동네",
+  "minor": "위치 전치사",
+  "topic": "위치를 나타내는 전치사",
+  "standards": [
+   "9영01-02",
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e13",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 13,
+  "major": "Ⅳ. 우리 동네와 길 안내",
+  "middle": "2. 길 안내",
+  "minor": "명령문과 길 안내",
+  "topic": "길 묻고 안내하기",
+  "standards": [
+   "9영01-02",
+   "9영02-10"
+  ]
+ },
+ {
+  "id": "e14",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 1,
+  "order": 14,
+  "major": "Ⅳ. 우리 동네와 길 안내",
+  "middle": "3. 안내문 읽기",
+  "minor": "세부 정보 읽기",
+  "topic": "안내문과 포스터에서 세부 정보 찾기",
+  "standards": [
+   "9영01-02",
+   "9영01-08"
+  ]
+ },
+ {
+  "id": "e15",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 15,
+  "major": "Ⅴ. 지난 일 이야기하기",
+  "middle": "1. 과거형",
+  "minor": "be동사 과거형",
+  "topic": "was, were로 지난 일 말하기",
+  "standards": [
+   "9영02-04"
+  ]
+ },
+ {
+  "id": "e16",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 16,
+  "major": "Ⅴ. 지난 일 이야기하기",
+  "middle": "1. 과거형",
+  "minor": "일반동사 과거형",
+  "topic": "규칙 동사와 불규칙 동사의 과거형",
+  "standards": [
+   "9영02-04"
+  ]
+ },
+ {
+  "id": "e17",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 17,
+  "major": "Ⅴ. 지난 일 이야기하기",
+  "middle": "1. 과거형",
+  "minor": "과거의 부정문과 의문문",
+  "topic": "did로 묻고 부정하기",
+  "standards": [
+   "9영02-04"
+  ]
+ },
+ {
+  "id": "e18",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 18,
+  "major": "Ⅴ. 지난 일 이야기하기",
+  "middle": "2. 일기 쓰기",
+  "minor": "일기 쓰기",
+  "topic": "경험을 일기로 쓰기",
+  "standards": [
+   "9영02-04",
+   "9영02-08"
+  ]
+ },
+ {
+  "id": "e19",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 19,
+  "major": "Ⅵ. 계획과 바람",
+  "middle": "1. 미래 표현",
+  "minor": "will과 be going to",
+  "topic": "will과 be going to로 계획 말하기",
+  "standards": [
+   "9영02-04"
+  ]
+ },
+ {
+  "id": "e20",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 20,
+  "major": "Ⅵ. 계획과 바람",
+  "middle": "2. 바람과 질문",
+  "minor": "to부정사",
+  "topic": "want to로 바라는 것 말하기",
+  "standards": [
+   "9영02-04"
+  ]
+ },
+ {
+  "id": "e21",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 21,
+  "major": "Ⅵ. 계획과 바람",
+  "middle": "2. 바람과 질문",
+  "minor": "의문사 의문문",
+  "topic": "의문사로 정보 묻기",
+  "standards": [
+   "9영01-02",
+   "9영02-10"
+  ]
+ },
+ {
+  "id": "e22",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 22,
+  "major": "Ⅶ. 감정과 의견",
+  "middle": "1. 감정 표현",
+  "minor": "감정과 감각동사",
+  "topic": "감각동사와 형용사로 감정 묘사하기",
+  "standards": [
+   "9영02-02"
+  ]
+ },
+ {
+  "id": "e23",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 23,
+  "major": "Ⅶ. 감정과 의견",
+  "middle": "1. 감정 표현",
+  "minor": "인물의 감정 추론",
+  "topic": "글에서 인물의 감정 추론하기",
+  "standards": [
+   "9영01-05"
+  ]
+ },
+ {
+  "id": "e24",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 24,
+  "major": "Ⅶ. 감정과 의견",
+  "middle": "2. 의견과 조언",
+  "minor": "의견 말하기",
+  "topic": "I think that으로 의견 말하기",
+  "standards": [
+   "9영02-06",
+   "9영01-09"
+  ]
+ },
+ {
+  "id": "e25",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 25,
+  "major": "Ⅶ. 감정과 의견",
+  "middle": "2. 의견과 조언",
+  "minor": "이유와 때",
+  "topic": "because와 when으로 이유와 때 말하기",
+  "standards": [
+   "9영01-04",
+   "9영02-05"
+  ]
+ },
+ {
+  "id": "e26",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 26,
+  "major": "Ⅶ. 감정과 의견",
+  "middle": "2. 의견과 조언",
+  "minor": "조언과 의무",
+  "topic": "should, must, have to로 조언과 의무 말하기",
+  "standards": [
+   "9영02-06",
+   "9영02-10"
+  ]
+ },
+ {
+  "id": "e27",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 27,
+  "major": "Ⅷ. 비교하고 나누기",
+  "middle": "1. 비교 표현",
+  "minor": "비교급과 최상급",
+  "topic": "비교급과 최상급으로 비교하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e28",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 28,
+  "major": "Ⅷ. 비교하고 나누기",
+  "middle": "2. 주고받기",
+  "minor": "수여동사",
+  "topic": "give, show로 주고받는 일 말하기",
+  "standards": [
+   "9영02-03"
+  ]
+ },
+ {
+  "id": "e29",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 29,
+  "major": "Ⅷ. 비교하고 나누기",
+  "middle": "2. 주고받기",
+  "minor": "수량과 물건 사기",
+  "topic": "some, any와 물건 사기",
+  "standards": [
+   "9영01-02",
+   "9영02-10"
+  ]
+ },
+ {
+  "id": "e30",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 30,
+  "major": "Ⅸ. 듣고 읽고 쓰기",
+  "middle": "1. 듣기와 읽기",
+  "minor": "연음과 축약",
+  "topic": "연음과 축약된 소리 알아듣기",
+  "standards": [
+   "9영01-01",
+   "9영02-01"
+  ]
+ },
+ {
+  "id": "e31",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 31,
+  "major": "Ⅸ. 듣고 읽고 쓰기",
+  "middle": "1. 듣기와 읽기",
+  "minor": "중심 내용 파악",
+  "topic": "대화와 글의 중심 내용 파악하기",
+  "standards": [
+   "9영01-03",
+   "9영02-07"
+  ]
+ },
+ {
+  "id": "e32",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 32,
+  "major": "Ⅸ. 듣고 읽고 쓰기",
+  "middle": "2. 쓰기와 배려",
+  "minor": "이메일 쓰기",
+  "topic": "목적에 맞는 이메일 쓰기",
+  "standards": [
+   "9영02-08",
+   "9영02-10"
+  ]
+ },
+ {
+  "id": "e33",
+  "subject": "eng",
+  "grade": 1,
+  "semester": 2,
+  "order": 33,
+  "major": "Ⅸ. 듣고 읽고 쓰기",
+  "middle": "2. 쓰기와 배려",
+  "minor": "배려하는 표현",
+  "topic": "상대를 배려하는 요청과 거절",
+  "standards": [
+   "9영02-11"
+  ]
+ }
+]

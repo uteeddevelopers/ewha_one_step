@@ -1,0 +1,512 @@
+{
+ "note": "출판사 교과서는 단원 연결을 확인하기 전까지 모두 준비 중이다. 교과서 본문은 저장하지 않는다.",
+ "checked": "2026-12-28",
+ "books": [
+  {
+   "id": "b-kor-1",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "미래엔",
+   "author": "민병곤",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [
+    {
+     "semester": 1,
+     "major": "1. 마음을 표현하는 법",
+     "middle": "운율과 비유",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k01",
+      "k02"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "1. 마음을 표현하는 법",
+     "middle": "상징",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k03"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "1. 마음을 표현하는 법",
+     "middle": "정서를 표현하는 글 쓰기",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k04"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "2. 숨은 의미 찾기",
+     "middle": "추론하며 읽기",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k05",
+      "k06"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "2. 숨은 의미 찾기",
+     "middle": "추론하며 듣기",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k07"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "3. 분류하고 활용하기",
+     "middle": "단어의 갈래",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k08",
+      "k09",
+      "k10",
+      "k11",
+      "k12"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "3. 분류하고 활용하기",
+     "middle": "자료를 활용하고 글 쓰기",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k13",
+      "k14"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "4. 성장하고 변화하고",
+     "middle": "문학과 성장",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k15"
+     ]
+    },
+    {
+     "semester": 1,
+     "major": "4. 성장하고 변화하고",
+     "middle": "생활 속의 다양한 매체",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k16"
+     ]
+    },
+    {
+     "semester": 2,
+     "major": "1. 갈등과 문제해결",
+     "middle": "문학 속의 갈등",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k17",
+      "k18"
+     ]
+    },
+    {
+     "semester": 2,
+     "major": "1. 갈등과 문제해결",
+     "middle": "문제를 해결하는 토의",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k19",
+      "k20"
+     ]
+    },
+    {
+     "semester": 2,
+     "major": "2. 핵심을 찾고 주장하기",
+     "middle": "요약하며 읽기",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k21",
+      "k22"
+     ]
+    },
+    {
+     "semester": 2,
+     "major": "2. 핵심을 찾고 주장하기",
+     "middle": "주장하는 글 쓰기",
+     "minor": "",
+     "topic": "",
+     "plans": [
+      "k24",
+      "k25"
+     ]
+    }
+   ],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf / 단원 이름: 네이버 블로그 ejin798, 2025.8.11. (2학기 뒷부분은 확인하지 못함)",
+   "check": "단원 이름을 실제 교과서와 대조해야 합니다."
+  },
+  {
+   "id": "b-kor-2",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "미래엔",
+   "author": "신유식",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-3",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "비상교육",
+   "author": "박영민",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-4",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "비상교육",
+   "author": "박현숙",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-5",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "천재교과서",
+   "author": "노미숙",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-6",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "천재교과서",
+   "author": "정호웅",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-7",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "동아출판",
+   "author": "남궁민",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-8",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "지학사",
+   "author": "서혁",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-9",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "해냄에듀",
+   "author": "강양희",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-kor-10",
+   "curriculum": "2022 개정",
+   "subject": "kor",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "창비교육",
+   "author": "이도영",
+   "title": "국어 1-1, 1-2",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-1",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "미래엔",
+   "author": "문영인",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-2",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "YBM",
+   "author": "박준언",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-3",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "YBM",
+   "author": "김은형",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-4",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "천재교과서",
+   "author": "이상기",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다. 대표 저자 이름은 자료마다 달라 확인이 필요합니다."
+  },
+  {
+   "id": "b-eng-5",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "천재교과서",
+   "author": "소영순",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-6",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "동아출판",
+   "author": "윤정미",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-7",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "동아출판",
+   "author": "이병민",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-8",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "NE능률",
+   "author": "김기택",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-9",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "지학사",
+   "author": "송미정",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-eng-10",
+   "curriculum": "2022 개정",
+   "subject": "eng",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "비상교육",
+   "author": "황종배",
+   "title": "영어 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "한국교육과정평가원, 2024년 교과용도서 검정 최종 합격 공고(중학교), 2024.8.30. https://tbh.kice.re.kr/assets/documents/2024-approval-middle.pdf",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-math-1",
+   "curriculum": "2022 개정",
+   "subject": "math",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "비상교육",
+   "author": "이진호",
+   "title": "수학 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "비상교육 비바샘 교과서 소개 https://text.vivasam.com/detail/111",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-math-2",
+   "curriculum": "2022 개정",
+   "subject": "math",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "미래엔",
+   "author": "황선욱",
+   "title": "수학 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "온라인 자료(솔터디 티스토리 중1 수학 교과서 모음)로 확인. 공식 합격 공고 원문은 확인하지 못함",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-math-3",
+   "curriculum": "2022 개정",
+   "subject": "math",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "동아출판",
+   "author": "강옥기",
+   "title": "수학 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "온라인 자료(솔터디 티스토리 중1 수학 교과서 모음)로 확인. 공식 합격 공고 원문은 확인하지 못함",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-math-4",
+   "curriculum": "2022 개정",
+   "subject": "math",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "천재",
+   "author": "김동재",
+   "title": "수학 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "온라인 자료(솔터디 티스토리 중1 수학 교과서 모음)로 확인. 공식 합격 공고 원문은 확인하지 못함",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-math-5",
+   "curriculum": "2022 개정",
+   "subject": "math",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "천재",
+   "author": "김화경",
+   "title": "수학 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "온라인 자료(솔터디 티스토리 중1 수학 교과서 모음)로 확인. 공식 합격 공고 원문은 확인하지 못함",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  },
+  {
+   "id": "b-math-6",
+   "curriculum": "2022 개정",
+   "subject": "math",
+   "grade": 1,
+   "semester": 0,
+   "publisher": "지학사",
+   "author": "장경윤",
+   "title": "수학 1",
+   "status": "준비 중",
+   "units": [],
+   "source": "온라인 서점 상품 정보로 확인. 공식 합격 공고 원문은 확인하지 못함",
+   "check": "단원 목차를 아직 확인하지 못했습니다."
+  }
+ ]
+}

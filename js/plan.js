@@ -3,6 +3,7 @@ import { $, esc, app, on, onInput, btn, go, say, lessonById, keepLesson, dropLes
 import { EXAMPLE_PLAN, BUILT_IN } from './lessons.js'
 import { parse, suspect } from './plan-parse.js'
 import { makeLesson } from './share.js'
+import { useUpload } from './units.js'
 
 let plan = '', draft = null, editing = null, problem = ''
 const reset = () => { plan = ''; draft = null; editing = null; problem = '' }
@@ -28,7 +29,7 @@ ${draft.pairs.map((a, i) => `<fieldset class="word"><legend>낱말 ${i + 1}</leg
 <label>힌트 <small class="muted">안 써도 돼요. 비우면 다른 낱말의 뜻과 비교하는 힌트가 나와요.</small><input maxlength="120" value="${esc(a[2] || '')}" data-in="draftPair" data-n="${i}" data-f="2" placeholder="예: 무엇이 무엇으로 바뀌었는지 봐요."></label>
 ${draft.pairs.length > 2 ? btn('wordDrop', '이 낱말 빼기', { a: i, more: `aria-label="낱말 ${i + 1} 빼기"` }) : ''}</fieldset>`).join('')}
 <p id="draftMsg" class="bad" role="alert" ${problem ? '' : 'hidden'}>${esc(problem)}</p>
-<div class="actions">${draft.pairs.length < 5 ? btn('wordAdd', '낱말 추가') : ''}${btn('planSave', editing ? '고친 내용 저장하기' : '수업 저장하기', { cls: 'primary' })}</div>`
+<div class="actions">${draft.pairs.length < 5 ? btn('wordAdd', '낱말 추가') : ''}${btn('planSave', editing ? '고친 내용 저장하기' : app.toUnits ? '낱말 복습으로 저장' : '수업 저장하기', { cls: app.toUnits ? '' : 'primary' })}${editing ? '' : btn('planToUnits', '이 내용으로 맞춤 활동 만들기', { cls: app.toUnits ? 'primary' : '' })}</div>`
 }
 
 const redraw = () => { problem = ''; $('draft').innerHTML = draft ? editor() : '' }
@@ -49,7 +50,8 @@ function check() {
 }
 
 on({
-  newPlan: () => { reset(); go('plan') },
+  newPlan: () => { app.toUnits = false; reset(); go('plan') },
+  planToUnits: () => { const ok = check(); if (!ok) return; reset(); app.toUnits = false; useUpload(ok.title, ok.pairs) },
   editLesson: id => {
     const l = lessonById(id)
     if (!l || l.kind === 'heat') return
@@ -59,7 +61,7 @@ on({
     plan = ['수업 주제: ' + l.title, ...l.pairs.map(a => a[0] + ': ' + a[1])].join('\n')
     go('plan')
   },
-  leavePlan: () => { reset(); go('teacher') },
+  leavePlan: () => { reset(); const to = app.toUnits ? 'units' : 'teacher'; app.toUnits = false; go(to) },
   planExample: () => { plan = EXAMPLE_PLAN; $('raw').value = plan; draft = null; tell('planMsg', ''); redraw() },
   planMake: () => {
     if (!plan.trim()) { tell('planMsg', '지도안 내용이 비어 있어요. 글을 붙여 넣거나 파일을 열어 주세요. ‘예시 넣기’로 먼저 볼 수도 있어요.'); $('raw').focus(); return }
