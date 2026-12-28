@@ -7,22 +7,26 @@ import { stopVoice, endDictation, dictating } from './speech.js'
 import { recordCode } from './share.js'
 import { qrSVG } from './qr.js'
 import { downloadPDF, exportJSON } from './report.js'
+import { setPage, setHints, setWhere, setQuestion, setSubject, setGoal, setLine, slots } from './set.js'
 
 const D = () => app.d
 const pos = () => app.view || { i: D().i, j: D().j }
 const isHeat = () => D().l.kind === 'heat'
+const isSet = () => D().l.kind === 'set'
 const pairs = () => app.english && D().l.en ? D().l.en : D().l.pairs
 const lang = () => app.english && D().l.en ? 'lang="en"' : ''
 
 /* ---------- 기록 ---------- */
 function where() {
   const d = D(), s = steps(d.l)[d.i]
+  if (isSet()) return setWhere()
   if (isHeat()) return s + ' · ' + ['선로의 틈', cases[d.case || 0][0], ['가열 예측', '냉각 예측', '온도 조절', '원리 확인', '생활에 적용'][d.j], '활동 소감'][d.i]
   if (d.i < 2) return s + ' · ' + d.l.pairs[d.j][0]
   return d.i === 2 && app.sel?.b === 0 ? s + ' · ' + d.l.pairs[app.sel.k][0] : s
 }
 function question() {
   const d = D()
+  if (isSet()) return setQuestion()
   if (isHeat()) return d.i === 0 ? 'rail' : d.i === 2 ? labKey(d.j) : ''
   return d.i === 1 ? 'b' + d.j : d.i === 2 && app.sel?.b === 0 ? 'm' + app.sel.k : ''
 }
@@ -48,19 +52,19 @@ function path(p) {
 const banner = () => (app.preview ? `<div class="strip-note"><span><b>미리 해 보기</b> · 기록되지 않아요.</span>${btn('endPreview', '선생님 화면으로')}</div>` : '')
 const reviewBar = () => app.view ? `<div class="strip-note"><span>끝낸 활동을 다시 보고 있어요.</span>${btn('back', D().finished ? '내 활동으로 돌아가기' : '하던 곳으로 돌아가기')}</div>` : ''
 
-function layout(p, trail, body) {
-  const d = D(), s = steps(d.l), heat = isHeat()
-  return `${banner()}<div class="lesson-head"><h1 class="topic">${esc(d.l.title)}</h1><p>중학교 1학년 ${heat ? '과학, 열' : '오늘의 복습'}</p><span class="sr">${p.i + 1} / 4 단계</span></div>${path(p)}
+export function layout(p, trail, body) {
+  const d = D(), s = steps(d.l), heat = isHeat(), set = isSet(), has = k => !set || d.l.opts[k]
+  return `${banner()}<div class="lesson-head"><h1 class="topic">${esc(d.l.title)}</h1><p>중학교 1학년 ${heat ? '과학, 열' : set ? setSubject() : '오늘의 복습'}</p><span class="sr">${p.i + 1} / 4 단계</span></div>${path(p)}
 <div class="grid"><section id="lab">${reviewBar()}<div class="trail">${trail}</div>${body}<div id="hint">${app.hint ? hintBox() : ''}</div></section>
 <div class="side"><aside class="helper" aria-label="도움"><div class="buddy">${buddy}<div><b>${heat ? '함께 탐구해요' : '천천히 해도 돼요'}</b><small>${tip(p)}</small></div></div>
-<div class="helps">${btn('hint', `<span class="icon">${icon(4)}</span><span class="long">${hintLabel()}</span><span class="short">${app.hint ? hintLabel().replace('가 필요해요', '') : '힌트'}</span>`, { cls: 'help' })}${btn('pause', '<span class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></span><span class="long">잠시 쉬고 싶어요</span><span class="short">쉬기</span>', { cls: 'help' })}${btn('read', `<span class="icon">${icon(6)}</span>읽어 주세요`, { cls: 'help', more: 'aria-pressed="false"' })}</div><small id="audioStatus" role="status"></small></aside>
-<div class="goal"><b>${heat ? '오늘의 목표' : '오늘의 낱말'}</b><p>${heat ? '온도가 달라지면 물질의 길이가 어떻게 변하는지 알아봐요.' : d.l.pairs.map(x => esc(x[0])).join(' · ')}</p>${s[p.i + 1] ? `<small>다음 단계 · ${s[p.i + 1]}</small>` : ''}</div></div></div>`
+<div class="helps">${!has('hint') ? '' : btn('hint', `<span class="icon">${icon(4)}</span><span class="long">${hintLabel()}</span><span class="short">${app.hint ? hintLabel().replace('가 필요해요', '') : '힌트'}</span>`, { cls: 'help' })}${!has('rest') ? '' : btn('pause', '<span class="icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></span><span class="long">잠시 쉬고 싶어요</span><span class="short">쉬기</span>', { cls: 'help' })}${!has('read') ? '' : btn('read', `<span class="icon">${icon(6)}</span>읽어 주세요`, { cls: 'help', more: 'aria-pressed="false"' })}</div><small id="audioStatus" role="status"></small></aside>
+<div class="goal"><b>${heat || set ? '오늘의 목표' : '오늘의 낱말'}</b><p>${heat ? '온도가 달라지면 물질의 길이가 어떻게 변하는지 알아봐요.' : set ? setGoal() : d.l.pairs.map(x => esc(x[0])).join(' · ')}</p>${s[p.i + 1] ? `<small>다음 단계 · ${s[p.i + 1]}</small>` : ''}</div></div></div>`
 }
-const tip = p => p.i === 3 ? '이제 마지막이에요.' : !isHeat() ? '모르면 힌트를 눌러요.' : p.i === 0 ? '노란 원 안을 살펴봐요.' : p.i === 1 ? '한 가지 이상 골라 봐요.' : '구리와 철을 비교해요.'
-const primary = (label, act, a = '') => btn(act, label, { a, cls: 'primary wide', more: 'data-next' })
+const tip = p => isSet() && !D().l.opts.hint ? '하나씩 풀어 봐요.' : p.i === 3 ? '이제 마지막이에요.' : !isHeat() ? '모르면 힌트를 눌러요.' : p.i === 0 ? '노란 원 안을 살펴봐요.' : p.i === 1 ? '한 가지 이상 골라 봐요.' : '구리와 철을 비교해요.'
+export const primary = (label, act, a = '') => btn(act, label, { a, cls: 'primary wide', more: 'data-next' })
 // 시험지처럼 번호를 붙인 보기. 채점 표시는 번호 자리에 나온다.
-const option = (act, a, n, label, { right, wrong, picked, off, more = '', say = label }) => btn(act, `<span class="no" aria-hidden="true">${wrong ? '✕' : right ? '✓' : n + 1}</span><span>${label}${wrong ? '<span class="sr"> 맞지 않아요</span>' : right ? '<span class="sr"> 정답</span>' : ''}</span>`, { a, off, cls: wrong ? 'miss' : right ? 'hit' : picked ? 'picked' : '', more: `data-say="${say}" ${more}` })
-const title = t => `<h2 id="heading" tabindex="-1" data-say>${t}</h2>`
+export const option = (act, a, n, label, { right, wrong, picked, off, more = '', say = label }) => btn(act, `<span class="no" aria-hidden="true">${wrong ? '✕' : right ? '✓' : n + 1}</span><span>${label}${wrong ? '<span class="sr"> 맞지 않아요</span>' : right ? '<span class="sr"> 정답</span>' : ''}</span>`, { a, off, cls: wrong ? 'miss' : right ? 'hit' : picked ? 'picked' : '', more: `data-say="${say}" ${more}` })
+export const title = t => `<h2 id="heading" tabindex="-1" data-say>${t}</h2>`
 const wrongNote = t => `<div class="bad" role="status"><p data-say><b>다시 골라 봐요.</b> ${t}</p>${app.hint ? '' : btn('hint', '힌트 보기', { cls: 'small' })}</div>`
 const rightNote = t => `<div class="note" data-say>${t}</div>`
 
@@ -137,19 +141,21 @@ function heatPage(p) {
 
 /* ---------- 생각 쓰기 ---------- */
 const STARTERS = [['나는 오늘 ', '나는 오늘 …'], ['가장 기억에 남는 것은 ', '가장 기억에 남는 것은 …'], ['더 궁금한 것은 ', '더 궁금한 것은 …']]
-function thoughtPage(p) {
+export const micBox = () => `<button type="button" id="mic" data-act="voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>말로 입력하기</button><button type="button" id="stopMic" data-act="endDictation" class="wrong" hidden>■ 음성 입력 멈추기</button>`
+export function thoughtPage(p) {
   const d = D()
   return layout(p, '<span>마지막 단계</span>', `${title(isHeat() ? '오늘 관찰한 것 중 무엇이 기억에 남나요?' : '오늘 배운 것 중 무엇이 기억에 남나요?')}<p data-say>${d.l.pairs.map(x => esc(x[0])).join(' · ')}</p>
 <p class="muted">문장 첫 부분을 골라 이어 써도 좋아요.</p><div class="actions starters">${STARTERS.map(s => btn('starter', s[1], { a: s[0] })).join('')}</div>
-<label for="thought">글로 쓰거나 말해 주세요.</label><textarea id="thought" rows="5" maxlength="1500" data-in="thought" data-say="" placeholder="오늘 나는 …을 배웠어요.">${esc(d.thought)}</textarea><div id="partial"></div>
+<label for="thought">글로 쓰거나 말해 주세요.</label><textarea id="thought" rows="5" maxlength="1500" data-in="thought" data-dictate data-say="" placeholder="오늘 나는 …을 배웠어요.">${esc(d.thought)}</textarea><div id="partial"></div>
 ${app.empty ? `<div class="note warn" role="status"><p>아직 쓴 내용이 없어요. 한 문장만 써 볼까요?</p><div class="actions">${btn('writeNow', '써 볼게요', { cls: 'primary' })}${btn('finishAnyway', '이대로 마칠게요')}</div></div>` : ''}
-<div class="actions"><button type="button" id="mic" data-act="voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>말로 입력하기</button><button type="button" id="stopMic" data-act="endDictation" class="wrong" hidden>■ 음성 입력 멈추기</button>${btn('finish', '활동 마치기', { cls: 'primary' })}</div>
+<div class="actions">${micBox()}${btn('finish', '활동 마치기', { cls: 'primary' })}</div>
 <small id="voiceMsg" role="status">말로 입력하려면 마이크 권한이 필요해요. 음성이 브라우저의 인식 서비스로 전송될 수 있어요.</small>`)
 }
 
 /* ---------- 힌트 ---------- */
 function hints() {
   const d = D(), p = pos()
+  if (isSet()) return setHints()
   if (p.i === 3) return ['“오늘 배운 ___은 ___이라는 뜻이에요.” 또는 “더 알고 싶은 것은 ___예요.”']
   if (isHeat()) return p.i === 0 ? heatHints.rail : p.i === 1 ? [cases[d.case || 0][3], cases[d.case || 0][2]] : heatHints[labKey(p.j)]
   const w = pairs(), own = k => app.english ? '' : d.l.pairs[k][2]
@@ -177,7 +183,7 @@ function askPage() {
 }
 function finishPage() {
   const d = D(), r = summarize(d), names = steps(d.l), qs = questions(d.l)
-  const line = i => i === 3 ? `<p class="mine">${esc(d.thought || '아직 쓰지 않았어요.')}</p>`
+  const line = i => isSet() ? setLine(i, r, qs, resultText) : i === 3 ? `<p class="mine">${esc(d.thought || '아직 쓰지 않았어요.')}</p>`
     : isHeat() && i === 1 ? `<ul>${r.seen.map(k => `<li><b>${cases[k][0]}</b> ${cases[k][2]}</li>`).join('')}</ul>`
     : !isHeat() && i === 0 ? `<ul>${d.l.pairs.map(p => `<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')}</ul>`
     : `<ul>${qs.filter(q => q.step === i).map(q => `<li><b>${esc(q.label)}</b> ${esc(resultText(q, r.q[q.key], true))}</li>`).join('')}</ul>`
@@ -225,10 +231,10 @@ function animate(from, to, ms, paint, done = () => {}) {
   box.innerHTML = paint(from)
   requestAnimationFrame(tick)
 }
-const showNext = () => document.querySelector('[data-next]')?.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' })
+export const showNext = () => document.querySelector('[data-next]')?.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' })
 
 /* ---------- 동작 ---------- */
-function step(i, j) { log('활동 완료'); const d = D(); d.i = i; d.j = j; resetView(); d.temp = 20; d.moved = false; d.pick = null; render({ top: true }) }
+export function step(i, j) { log('활동 완료'); const d = D(); d.i = i; d.j = j; resetView(); d.temp = 20; d.moved = false; d.pick = null; render({ top: true }) }
 on({
   look: a => { app.view = { i: +a, j: 0 }; app.hint = false; app.sel = null; render({ top: true }) },
   part: a => { const d = D(); app.view = d.i === 2 && +a === d.j && !d.finished ? null : { i: 2, j: +a }; app.hint = false; render({ heading: true }) },
@@ -298,7 +304,7 @@ on({
     done()
   },
   finishAnyway: () => done(),
-  rethink: () => { D().finished = false; D().i = 3; D().j = 0; app.view = null; render({ top: true }) },
+  rethink: () => { D().finished = false; D().i = 3; D().j = isSet() ? slots(D(), 3).length - 1 : 0; app.view = null; render({ top: true }) },
   keepGoing: () => { app.ask = false; render({ top: true }) },
   freshStart: () => { archive(D()); app.ask = false; app.english = false; startLesson(D().l, true); render({ top: true }) },
   restart: async () => {
@@ -323,5 +329,5 @@ export function studentPage() {
   if (d.pause) return restPage()
   if (d.finished && !app.view) return finishPage()
   const p = pos()
-  return isHeat() ? heatPage(p) : wordPage(p)
+  return isSet() ? setPage(p) : isHeat() ? heatPage(p) : wordPage(p)
 }

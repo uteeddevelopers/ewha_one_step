@@ -75,9 +75,10 @@ function voice() {
     r.lang = 'ko-KR'; r.continuous = true; r.interimResults = true
     const append = words => {
       words = words.trim()
-      const box = $('thought')
+      const box = document.querySelector('[data-dictate]')
       if (!words || !box) return
-      app.d.thought = box.value = box.value + (box.value && !/\s$/.test(box.value) ? ' ' : '') + words
+      box.value += (box.value && !/\s$/.test(box.value) ? ' ' : '') + words
+      box.dispatchEvent(new Event('input', { bubbles: true }))
       s.added = true; save()
     }
     s.close = msg => {

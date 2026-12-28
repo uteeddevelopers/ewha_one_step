@@ -65,12 +65,14 @@ export const heatHints = {
   iron: ['스위치의 두 금속이 떨어지면 전류가 지나갈 수 있을까요?', '전류가 계속 흐르면 다리미가 더 뜨거워져요. 멈추려면 전류가 어떻게 되어야 할까요?'],
 }
 
-export const steps = l => l.kind === 'heat' ? HEAT_STEPS : WORD_STEPS
+export const SET_STEPS = ['떠올려 보기', '개념 익히기', '생활에 써 보기', '정리하기']
+export const steps = l => l.kind === 'heat' ? HEAT_STEPS : l.kind === 'set' ? SET_STEPS : WORD_STEPS
 const LAB_KEYS = ['heat', 'cool', 'free', 'grow', 'iron']
 export const labKey = j => LAB_KEYS[j]
 
 // 기록·요약에 쓰는 문항 목록
 export function questions(l) {
+  if (l.kind === 'set') return (l.qs || []).map((x, n) => ({ key: 'q' + n, label: x[0], step: x[1], opts: x[2], right: x[3], type: x[4] }))
   if (l.kind === 'heat') return [
     { key: 'rail', label: '선로의 틈', step: 0, opts: heatQuizzes[0].opts, right: 0 },
     { key: 'heat', label: '데울 때 예상', step: 2, opts: dirs.map(x => x[0]), right: 1, predict: true },

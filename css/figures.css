@@ -1,0 +1,73 @@
+/* 지도안의 분수·빈칸·그림. 학습지처럼 흰 바탕에 검은 선, 강조는 초록 하나 */
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;margin:0 .14em;font-size:.86em;line-height:1.2;text-align:center;text-indent:0;white-space:nowrap}
+.frac i{font-style:normal;padding:0 .18em}
+.frac i+i{border-top:.09em solid currentColor}
+.blank{position:relative;display:inline-block;min-width:3.6em;height:1.2em;margin:0 .2em;border-bottom:.12em solid currentColor;vertical-align:-.16em}
+
+.fig{margin:0 0 1.25rem;max-width:31rem;font-feature-settings:"cv05"}
+.fig svg{display:block;width:100%;height:auto}
+/* cv05: 소문자 l 끝을 굽혀 I, 1과 구별한다 */
+.fig svg text{font-family:inherit;letter-spacing:0}
+.fig p{margin:0}
+.fig ol,.fig ul{list-style:none;margin:0;padding:0}
+.fig .fig-note{margin:.5rem 0;color:var(--soft,#595959);font-size:.95rem}
+
+.fig-table{max-width:40rem}
+.fig .fig-scroll{overflow-x:auto}
+.fig table{border-collapse:collapse;min-width:min(100%,16rem);font-size:1.0625rem;line-height:1.5}
+.fig th,.fig td{border:1px solid #000;padding:.5rem .65rem;text-align:center;font-weight:500;overflow-wrap:break-word}
+.fig th{font-weight:700;background:#f3f3f3}
+.fig .tight th,.fig .tight td{padding:.5rem}
+
+.fig-stem table{min-width:14rem;border-top:2px solid #000;border-bottom:2px solid #000}
+.fig-stem th,.fig-stem td{border:0;background:none;padding:.4rem .9rem}
+.fig-stem thead th{border-bottom:1.5px solid #000}
+.fig-stem th:first-child{border-right:2px solid #000}
+.fig-stem td{text-align:left}
+.fig-stem td span{display:inline-block;min-width:1.4em;text-align:center}
+
+.fig-dialog,.fig-poster,.fig-compare{max-width:38rem}
+.fig .fig-talk{border-top:2px solid #000;border-bottom:2px solid #000}
+.fig .fig-talk li{display:flex;gap:.9rem;padding:.6rem .2rem}
+.fig .fig-talk li+li{border-top:1px solid var(--line,#d2d2d2)}
+.fig .fig-talk b{flex:0 0 4em;color:var(--teal,#00786a);font-weight:700;overflow-wrap:anywhere}
+.fig .fig-talk span{min-width:0}
+
+.fig-parts{max-width:40rem}
+.fig ol.fig-parts{display:flex;flex-wrap:wrap;gap:.6rem .5rem}
+.fig .fig-parts li{display:flex;flex-direction:column;align-items:center;gap:.2rem;max-width:100%}
+.fig .fig-parts li>span:first-child{border:1.5px solid #000;padding:.4rem .75rem;font-size:1.125rem;font-weight:600;background:#fff}
+.fig .fig-parts small{min-height:1.5em;font-size:.9rem;color:var(--soft,#595959)}
+.fig .fig-parts .hi>span:first-child{border:2.5px solid var(--teal,#00786a);padding:calc(.4rem - 1px) calc(.75rem - 1px);color:var(--teal,#00786a);font-weight:700}
+.fig .fig-parts .hi small{color:var(--teal,#00786a);font-weight:700}
+
+.fig .fig-compare{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #000;border-bottom:2px solid #000}
+.fig .fig-compare>div{min-width:0;padding:.6rem .8rem .8rem}
+.fig .fig-compare>div+div{border-left:1px solid #000}
+.fig .fig-compare p{font-weight:700;font-size:1.125rem;padding-bottom:.4rem;border-bottom:1px solid var(--line,#d2d2d2)}
+.fig .fig-compare li{display:flex;gap:.45em;padding-top:.4rem}
+.fig .fig-compare li::before{content:"·";font-weight:700}
+.fig .fig-compare li>span{min-width:0}
+.fig .short-items{display:flex;flex-wrap:wrap;gap:0 1.1rem}
+.fig .short-items li::before{content:none}
+
+.fig-flow{max-width:40rem;container-type:inline-size}
+.fig ol.fig-flow{counter-reset:step;display:grid;gap:1.9rem}
+.fig .fig-flow li{position:relative;counter-increment:step;display:flex;gap:.6rem;border:1.5px solid #000;padding:.6rem .8rem;font-weight:600;line-height:1.45;background:#fff}
+.fig .fig-flow li::before{content:counter(step);color:var(--teal,#00786a);font-weight:800}
+.fig .fig-flow li>span{min-width:0}
+.fig .fig-flow li+li::after{content:"";position:absolute;left:1.2rem;top:-1.55rem;width:.7rem;height:.7rem;border:solid var(--teal,#00786a);border-width:0 3px 3px 0;transform:rotate(45deg)}
+@container (min-width:32rem){
+  .fig ol.fig-flow.across{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .fig .fig-flow.across li{flex-direction:column;gap:.1rem}
+  .fig .fig-flow.across li+li::after{left:-1.5rem;top:calc(50% - .35rem);transform:rotate(-45deg)}
+}
+
+.fig .fig-poster{border:2px solid #000;padding:1.1rem 1.2rem}
+.fig .fig-poster>p{font-size:1.375rem;line-height:1.4;font-weight:800;text-align:center;padding-bottom:.7rem;border-bottom:2px solid #000}
+.fig .fig-poster dl{margin:.4rem 0 0}
+.fig .fig-poster dl>div{display:flex;gap:.9rem;padding:.45rem 0}
+.fig .fig-poster dl>div+div{border-top:1px solid var(--line,#d2d2d2)}
+.fig .fig-poster dt{flex:0 0 4.5em;font-weight:700;color:var(--teal,#00786a)}
+.fig .fig-poster dd{margin:0;min-width:0}
+@media print{.fig{break-inside:avoid}.fig *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

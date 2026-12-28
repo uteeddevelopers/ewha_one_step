@@ -28,7 +28,7 @@ export const pin = { get: () => read('pin', null), set: v => write('pin', v) }
 
 export const lessons = () => read('lessons', [])
 export const lessonById = id => BUILT_IN[id] || lessons().find(l => l.id === id)
-export function keepLesson(l, linked = false) { if (BUILT_IN[l.id]) return; const all = lessons().filter(x => x.id !== l.id); write('lessons', [{ ...l, linked }, ...all].slice(0, 40)) }
+export function keepLesson(l, linked = false) { if (BUILT_IN[l.id]) return; const all = lessons(), old = all.find(x => x.id === l.id); write('lessons', [{ ...(old?.src ? { src: old.src } : {}), ...l, linked: linked && !old?.src }, ...all.filter(x => x.id !== l.id)].slice(0, 40)) }
 export const dropLesson = id => write('lessons', lessons().filter(l => l.id !== id))
 
 export const sessions = () => read('sessions', {})
@@ -36,7 +36,9 @@ export function save() {
   if (app.preview || !app.d) return
   write('sessions', { ...sessions(), [app.d.l.id]: app.d }); write('active', app.d.l.id)
 }
-export const records = () => read('records', []).map(r => ({ ...cleanRecord(r), events: r.events || [] })).filter(r => r.id)
+// QR로 받은 맞춤 활동 기록에는 보기 글이 없다. 이 기기에 그 수업이 있으면 보기 글을 채운다.
+const fill = r => { const qs = r.lesson?.kind === 'set' && lessonById(r.lesson.id)?.qs; return qs && qs.length === r.lesson.qs.length ? { ...r, lesson: { ...r.lesson, qs } } : r }
+export const records = () => read('records', []).map(r => fill({ ...cleanRecord(r), events: r.events || [] })).filter(r => r.id)
 export function keepRecord(r, events = []) {
   const all = read('records', []), old = all.find(x => x.id === r.id)
   write('records', [{ ...r, who: r.who || old?.who || '', events: events.length ? events : old?.events || [] }, ...all.filter(x => x.id !== r.id)])
