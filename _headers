@@ -4,3 +4,6 @@
   Content-Type: text/javascript; charset=utf-8
 /*
   Permissions-Policy: microphone=(self)
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: script-src 'self'; object-src 'none'; base-uri 'self'
